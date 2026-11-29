@@ -1,97 +1,485 @@
-@media (max-width: 786px) {
-    .OneRowItem {
-        display: flex;
-        flex-direction: row;
-        justify-content: space-between;
-        padding-bottom: 1rem;
-    }
-    
-    .rs-picker-toggle-wrapper {
-        width: 16rem
-    }
-    
-    .SimpleLabel {
-        margin-top: 1rem;
-    }
-
-    .title {
-        font-size: 1rem !important; 
-    }
+/* Force Bootstrap columns to contain content */
+[class*="col-"] {
+  overflow: hidden !important;
+  min-width: 0 !important;
+  position: relative !important;
 }
 
-.title {
-    font-size: 2rem;
+/* Force all chart/map containers to respect boundaries */
+.incident-map,
+.incident-chart,
+#chartdiv,
+#chart_1yaxis {
+  max-width: 100% !important;
+  overflow: hidden !important;
+  box-sizing: border-box !important;
 }
 
-.behind-relative {
-    position: relative;
-    z-index: 1;
+.right-controls {
+  gap: 1.5rem;
 }
 
-.button-no-background {
-    background-color: transparent;
+.left-panel {
+  background-color: #131419 !important;
+  padding-top: 1.2rem;
 }
+
+.left-panel-wrapper {
+  background-color: #131419 !important;
+  padding: 1rem;
+}
+
+.left-panel-wrapper .card,
+.left-panel-wrapper .card-body,
+.left-panel-wrapper .recharts-wrapper,
+.left-panel-wrapper .amcharts-chart-div {
+  background-color: #131419 !important;
+  border: none;
+  box-shadow: none;
+}
+
+.left-panel-wrapper .rdt_TableBody,
+.left-panel-wrapper .rdt_TableRow,
+.left-panel-wrapper .rdt_TableCell {
+  background-color: #131419 !important;
+  color: white !important;
+}
+
+.right-panel {
+  padding: 1.2rem 1rem 1rem 1rem;
+}
+
+.map-section {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.map-content {
+  display: grid;
+  grid-template-columns: 130px 1fr;
+  gap: 1rem;
+  align-items: start;
+}
+
+.desktop-label-title {
+  display: block;
+  margin-bottom: 1rem;
+}
+
+.desktop-label-title .label {
+  margin: 3.5rem 0 1rem 2rem;
+}
+
+.map-legend-wrapper {
+  grid-column: 1;
+}
+
+.map-container {
+  grid-column: 2;
+}
+
+.mobile-label-title,
+.mobile-legend-wrapper {
+  display: none;
+}
+
+.chart-section {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+
+.chart-content {
+  display: grid;
+  grid-template-columns: 160px 1fr;
+  gap: 1rem;
+  align-items: start;
+  height: 400px;
+}
+
+.chart-legend-wrapper {
+  grid-column: 1;
+}
+
+.chart-container {
+  grid-column: 2;
+}
+
+.mobile-chart-header,
+.chart-section .mobile-legend-wrapper {
+  display: none;
+}
+
+.label {
+  font-size: 20px;
+  font-weight: bold;
+  color: white;
+  margin: 0;
+}
+
 
 .wrapper-floatting-button {
-    float:right; 
-    width: 2.5rem;
+  position: fixed;
+  top: 35%;
+  right: 0;
+  width: 2.5rem;
+  z-index: 10;
 }
 
-
 .floating-button-top {
-    font-size: 1rem;
-    position: fixed;
-    padding: 20px 14px 20px 9px;
-    cursor: pointer;
-    background-color: #FFFF00 !important;
-    width: 100%;
-    border-top-left-radius: 5px;
-    border-bottom-left-radius: 5px;
-    top: 24%;
-    z-index: 10;
-    font-weight: bold;
+  position: relative;
+  width: 100%;
+  height: 120px;
+  padding: 0;
+  font-size: 1rem;
+  font-weight: bold;
+  cursor: pointer;
+  background-color: #FFFF00 !important;
+  border-top-left-radius: 5px;
+  border-bottom-left-radius: 5px;
+  border: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
 }
 
 .floating-button-bottom {
-    font-size: 1rem;
-    position: fixed;
-    padding: 12px 14px 12px 9px;
-    cursor: pointer;
-    background-color: #FFFF00 !important;
+  position: fixed;
+  top: 35%;
+  right: 0;
+  z-index: 10;
+  width: 2.5rem;
+  height: 80px;
+  padding: 0;
+  font-size: 1rem;
+  cursor: pointer;
+  background-color: #FFFF00 !important;
+  border-top-left-radius: 5px;
+  border-bottom-left-radius: 5px;
+  border: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.floating-text {
+  writing-mode: vertical-lr;
+  transform: rotate(180deg);
+  color: #000000 !important;
+  margin: 0;
+  padding: 0;
+  line-height: 1;
+  white-space: nowrap;
+}
+
+.floating-social-media {
+  position: fixed;
+  bottom: 1.5rem;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 999;
+  background-color: #1f2125;
+  padding: 0.5rem 1rem;
+  border-radius: 10px;
+  border: 1.2px solid rgba(255, 255, 255, 0.6);
+  display: flex;
+  gap: 0.1rem;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.4);
+  backdrop-filter: blur(70px);
+  background-clip: padding-box;
+}
+
+.location-form-group {
+  margin-bottom: 1rem;
+}
+
+.rs-picker-toggle-wrapper {
+  /* Default width - will be overridden on mobile */
+}
+
+.SimpleLabel {
+  /* Default margin - will be overridden on mobile */
+}
+
+
+.behind-relative {
+  position: relative;
+  z-index: 1;
+}
+
+.button-no-background {
+  background-color: transparent;
+}
+
+.incident-controls {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  margin: 2rem 0 1rem 1.5rem;
+}
+
+.incident-list-card {
+  margin-top: -1.5rem;
+}
+
+@media (max-width: 1200px) and (min-width: 992px) {
+  .map-section .mobile-label-title {
+    display: block;
+    margin: 2rem 0 0.2rem 1.5rem;
+    font-size: 18px !important;
+    padding-bottom: 0 !important;
+    position: relative !important;
+    z-index: 100 !important;
+    padding: 0.2rem 0;
+  }
+
+  .chart-section .mobile-legend-wrapper {
+    margin-left: 3.5rem;
+  }
+
+  .desktop-label-title {
+    display: none;
+  }
+  
+  .map-container {
+    margin-top: -8rem !important;
+    position: relative !important;
+    z-index: 1 !important;
+  }
+
+  .chart-content {
+    height: 310px;
+  }
+  
+  .chart-section .mobile-chart-header {
+    display: flex;
+    margin: 1.5rem 0 0.2rem 0;
+    position: relative !important;
+    z-index: 100 !important;
+  }
+  
+  /* Align spaces when location and date range stacked */
+  .row-offset .OneRowItem {
+    margin-bottom: 1.5rem;
+    display: flex;
+    align-items: center;
+  }
+  
+  .row-offset .OneRowItem:last-child {
+    margin-bottom: 0;
+  }
+  
+  .row-offset .OneRowItem .SimpleLabel {
+    width: 120px;
+    flex-shrink: 0;
+    margin-right: 1rem;
+  }
+  
+  .row-offset .OneRowItem .rs-picker-toggle-wrapper,
+  .row-offset .OneRowItem .rs-picker-default {
+    flex: 1;
+  }
+}
+
+/* Mobile & Tablet Layout: Under 1200px */
+@media (max-width: 1200px) {
+  /* Reset grid layouts to flex stacking */
+  .map-section,
+  .chart-section {
+    gap: 0.5rem;
+  }
+  
+  .map-content,
+  .chart-content {
+    display: flex;
+    flex-direction: column;
+    padding: 0;
+    margin: 0;
+    overflow: visible;
+  }
+
+  .chart-content {
+    height:300px;
+  }
+  
+  /* Show mobile elements */
+  .mobile-label-title {
+    display: block;
+    margin: 2rem 0 1.5rem 1.5rem;
+    padding: 0;
+    font-size: 10px;
+    color: white;
+  }
+  
+  .mobile-legend-wrapper {
+    display: flex;
+    justify-content: center;
+    padding: 0;
+    margin-top: 1.5rem;
+  }
+
+  .chart-section .mobile-legend-wrapper{
+    margin-left: 3.5rem;
+    margin-top: 0rem;
+  }
+
+  /* Hide desktop elements */
+  .desktop-label-title,
+  .map-legend-wrapper,
+  .chart-legend-wrapper {
+    display: none;
+  }
+  
+  /* Mobile container styling */
+  .map-container {
     width: 100%;
-    border-top-left-radius: 5px;
-    border-bottom-left-radius: 5px;
-    top: 35%;
+    padding: 0;
+    margin-top: -3rem;
+    max-height: 340px;
+  }
+  
+  .chart-container {
+    width: 100%;
+    padding: 0;
+    margin: 0;
+    height: 300px;
+    overflow: visible;
+  }
+  
+  /* Mobile chart header */
+  .mobile-chart-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin: 2rem 0 0 0;
+    padding: 0 1.5rem;
+    position: relative;
     z-index: 10;
+  }
+  
+  .mobile-chart-header .label {
+    margin: 0;
+    font-size: 20px;
+    color: white;
+  }
+  
+  .mobile-chart-header .time-range-toggle {
+    pointer-events: auto;
+    z-index: 10;
+  }
+  
+  .chart-section .mobile-legend-wrapper {
+    display: flex;
+    justify-content: flex-start;
+    padding: 0;
+    position: relative;
+    z-index: 10;
+  }
 }
 
-.floating-text{
-    writing-mode: vertical-lr;
-    transform: rotate(180deg);
-    color: #000000 !important;
-}
-
-
+/* Mobile Navigation: Under 786px */
 @media (max-width: 786px) {
-    .floating-button-top {
-        top: 24%;
-        
-    }
+   .chart-content {
+    height:300px;
+  }
+  .controls-section {
+    justify-content: center;
+    gap: 1rem;
+    width: 100%;
+  }
+  
+  .wrapper-floatting-button {
+    top: 35%;
+  }
+  
+  .floating-button-bottom {
+    top: 33%;
+  }
 
-    .floating-button-bottom {
-        top: 33%;
-    }
-    
+  .floating-social-media {
+    display: none;
+  }
 }
 
-@media (max-width: 376px) {
-    .floating-button-top {
-        top: 25%;
-        
-    }
+/* Small Mobile: Under 768px */
+@media (max-width: 768px) {
+  
+  
+  /* Align location and date range when stacking */
+  .row-offset .OneRowItem {
+    width: 100% !important;
+    margin-bottom: 1.5rem;
+    padding-left: 1.5rem;
+    padding-right: 1.5rem;
+    display: flex;
+    align-items: center;
+  }
+  
+  .row-offset .OneRowItem:last-child {
+    margin-bottom: 0;
+  }
+  
+  
+  .row-offset .OneRowItem .SimpleLabel {
+    display: block !important;
+    width: 120px;
+    flex-shrink: 0;
+    margin-right: 0.5rem; 
+    font-weight: 500;
+    color: white;
+  }
+  
+  .row-offset .OneRowItem .rs-picker-toggle-wrapper,
+  .row-offset .OneRowItem .rs-picker-default {
+    flex: 0 1 auto;
+    max-width: 280px;
+  }
+}
 
-    .floating-button-bottom {
-        top: 33%;
-    }
+/* Smaller Mobile: Under 600px */
+@media (max-width: 600px) {
+  .row-offset .OneRowItem .SimpleLabel {
+    margin-right: 0.3rem; 
+  }
+  
+  .row-offset .OneRowItem .rs-picker-toggle-wrapper,
+  .row-offset .OneRowItem .rs-picker-default {
+    max-width: 240px; /* Smaller boxes */
+  }
+}
+
+/* Very Small Mobile: Under 480px */
+@media (max-width: 480px) {
+  .row-offset .OneRowItem .SimpleLabel {
+    margin-right: 0rem; 
+  }
+  
+  .row-offset .OneRowItem .rs-picker-toggle-wrapper,
+  .row-offset .OneRowItem .rs-picker-default {
+    max-width: 200px; /* Even smaller boxes */
+  }
+
+  .incident-count-title h4 {
+    font-size: 19px;
+  }
+
+  .wrapper-floatting-button {
+    top: 37%;
+  }
+  
+  .floating-button-bottom {
+    top: 33%;
+  }
+
+  .label {
+    font-size: 18px;
+  }
+
+  .mobile-chart-header .label {
+    font-size: 18px;
+  }
 
 }
+
