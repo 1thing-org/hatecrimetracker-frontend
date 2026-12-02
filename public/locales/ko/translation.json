@@ -124,5 +124,18 @@
     "success_p1": "저희 자원봉사자들은 신고하신 사건에 대해 더 자세히 알고자 합니다. 원하신다면 가장 편하신 연락 방법을 알려 주세요. 여러분의 정보가 데이터 품질 향상에 큰 도움이 됩니다.",
     "success_box": "이 정보를 공유해 주신 데 깊이 감사드립니다. 여러분의 도움은 저희가 사건을 더 깊이 이해하고, 공동체에 더 나은 자원을 제공하는 데 매우 중요한 역할을 합니다.",
     "success_done": "완료"
+  },
+  "app_download": {
+    "badge_app_store": "다운로드하기",
+    "badge_google_play": "다운로드하기",
+    "title": "증오 범죄 추적기 앱 받기",
+    "subtitle": "휴대폰에서 사건을 확인하고, 알림을 받고, 바로 사건을 신고하세요.",
+    "scan_hint": "휴대폰 카메라로 스캔하여 다운로드",
+    "qr_ios": "App Store QR 코드",
+    "qr_android": "Google Play QR 코드",
+    "banner_title": "증오 범죄 추적기 앱",
+    "banner_subtitle": "{{store}}에서 무료 · 알림 및 간편 신고",
+    "get": "받기",
+    "dismiss": "닫기"
   }
 }

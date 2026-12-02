@@ -124,5 +124,18 @@
     "success_p1": "Các tình nguyện viên của chúng tôi rất mong tìm hiểu thêm về sự việc bạn báo cáo. Nếu bạn sẵn lòng, vui lòng cho chúng tôi biết cách liên hệ tốt nhất với bạn. Thông tin từ bạn sẽ giúp chúng tôi nâng cao chất lượng dữ liệu.",
     "success_box": "Chúng tôi thực sự trân trọng thiện chí chia sẻ của bạn, vì điều đó đóng vai trò quan trọng trong việc nâng cao hiểu biết và chất lượng các nguồn lực mà chúng tôi cung cấp cho cộng đồng. Cảm ơn sự ủng hộ của bạn.",
     "success_done": "Hoàn tất"
+  },
+  "app_download": {
+    "badge_app_store": "Tải về trên",
+    "badge_google_play": "Tải về trên",
+    "title": "Tải ứng dụng Theo dõi Tội phạm Thù ghét",
+    "subtitle": "Theo dõi các vụ việc, nhận thông báo và báo cáo vụ việc ngay trên điện thoại của bạn.",
+    "scan_hint": "Quét bằng camera điện thoại để tải về",
+    "qr_ios": "Mã QR cho App Store",
+    "qr_android": "Mã QR cho Google Play",
+    "banner_title": "Ứng dụng Theo dõi Tội phạm Thù ghét",
+    "banner_subtitle": "Miễn phí trên {{store}} · thông báo & báo cáo dễ dàng",
+    "get": "Tải",
+    "dismiss": "Đóng"
   }
 }

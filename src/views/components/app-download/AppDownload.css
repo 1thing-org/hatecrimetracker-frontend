@@ -4,8 +4,8 @@
   align-items: center;
   gap: 0.5rem;
   min-width: 150px;
-  height: 46px;
-  padding: 0 0.9rem 0 0.7rem;
+  min-height: 46px;
+  padding: 4px 0.9rem 4px 0.7rem;
   background: #000;
   border: 1px solid #a6a6a6;
   border-radius: 9px;

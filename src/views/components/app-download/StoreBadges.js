@@ -1,4 +1,5 @@
 import ReactGA from "react-ga4";
+import { useTranslation } from "react-i18next";
 import { FaApple } from "react-icons/fa";
 import { APP_STORE_URL, GOOGLE_PLAY_URL } from "./appLinks";
 
@@ -19,38 +20,48 @@ export const trackStoreClick = (store, placement) => {
   }
 };
 
-export const AppStoreBadge = ({ placement }) => (
-  <a
-    className="store-badge"
-    href={APP_STORE_URL}
-    target="_blank"
-    rel="noopener noreferrer"
-    aria-label="Download on the App Store"
-    onClick={() => trackStoreClick("app_store", placement)}
-  >
-    <FaApple className="store-badge-icon" size={26} aria-hidden="true" />
-    <span className="store-badge-text">
-      <span className="store-badge-small">Download on the</span>
-      <span className="store-badge-large">App Store</span>
-    </span>
-  </a>
-);
+// Store names ("App Store", "Google Play") are trademarks and stay untranslated;
+// only the caption above them is localized.
+export const AppStoreBadge = ({ placement }) => {
+  const { t } = useTranslation();
+  const caption = t("app_download.badge_app_store");
+  return (
+    <a
+      className="store-badge"
+      href={APP_STORE_URL}
+      target="_blank"
+      rel="noopener noreferrer"
+      aria-label={`${caption} App Store`}
+      onClick={() => trackStoreClick("app_store", placement)}
+    >
+      <FaApple className="store-badge-icon" size={26} aria-hidden="true" />
+      <span className="store-badge-text">
+        <span className="store-badge-small">{caption}</span>
+        <span className="store-badge-large">App Store</span>
+      </span>
+    </a>
+  );
+};
 
-export const GooglePlayBadge = ({ placement }) => (
-  <a
-    className="store-badge"
-    href={GOOGLE_PLAY_URL}
-    target="_blank"
-    rel="noopener noreferrer"
-    aria-label="Get it on Google Play"
-    onClick={() => trackStoreClick("google_play", placement)}
-  >
-    <span className="store-badge-icon">
-      <GooglePlayLogo />
-    </span>
-    <span className="store-badge-text">
-      <span className="store-badge-small">GET IT ON</span>
-      <span className="store-badge-large">Google Play</span>
-    </span>
-  </a>
-);
+export const GooglePlayBadge = ({ placement }) => {
+  const { t } = useTranslation();
+  const caption = t("app_download.badge_google_play");
+  return (
+    <a
+      className="store-badge"
+      href={GOOGLE_PLAY_URL}
+      target="_blank"
+      rel="noopener noreferrer"
+      aria-label={`${caption} Google Play`}
+      onClick={() => trackStoreClick("google_play", placement)}
+    >
+      <span className="store-badge-icon">
+        <GooglePlayLogo />
+      </span>
+      <span className="store-badge-text">
+        <span className="store-badge-small">{caption}</span>
+        <span className="store-badge-large">Google Play</span>
+      </span>
+    </a>
+  );
+};
