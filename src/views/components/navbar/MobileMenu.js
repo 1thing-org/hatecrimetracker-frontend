@@ -1,5 +1,6 @@
 import { SelectPicker } from "rsuite";
 import ReportIncident from "../report-incident";
+import { MobileMenuAppLink } from "../app-download";
 import { useEffect } from "react";
 import "./Navbar.css";
 
@@ -60,6 +61,9 @@ const MobileMenu = ({
               className={"rs-theme-dark no-border-lang-picker"}
               onChange={(value) => setSelectedLang(value)}
             />
+          </div>
+          <div className="mobile-menu-item">
+            <MobileMenuAppLink />
           </div>
         </div>
       </div>

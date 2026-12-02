@@ -124,5 +124,17 @@
     "success_p1": "Ang aming mga boluntaryo ay sabik na malaman pa ang tungkol sa insidenteng iyong iniulat. Kung handa ka, mangyaring ipaalam sa amin ang pinakamahusay na paraan upang kontakin ka. Ang iyong impormasyon ay makakatulong sa pagpapabuti ng kalidad ng aming data.",
     "success_box": "Lubos naming pinahahalagahan ang iyong kahandaan na ibahagi ang impormasyong ito, dahil malaki ang gampanin nito sa pagpapalalim ng aming pag-unawa at sa kalidad ng mga mapagkukunang ibinibigay namin sa komunidad. Salamat sa iyong suporta.",
     "success_done": "Tapos na"
+  },
+  "app_download": {
+    "get_app": "Kunin ang App",
+    "badge_app_store": "I-download sa",
+    "badge_google_play": "KUNIN SA",
+    "title": "Kunin ang Hate Crime Tracker app",
+    "scan_hint": "I-scan gamit ang camera ng iyong telepono para i-download",
+    "qr_ios": "QR code para sa App Store",
+    "qr_android": "QR code para sa Google Play",
+    "banner_title": "Hate Crime Tracker app",
+    "get": "Kunin",
+    "dismiss": "Isara"
   }
 }

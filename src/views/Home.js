@@ -34,6 +34,10 @@ import SelfReportToggle from "./components/self-report-toggle/SelfReportToggle";
 import TimeToggle from "./components/time-toggle/TimeToggle";
 import TopNavbar from "./components/navbar/TopNavbar";
 import MobileMenu from "./components/navbar/MobileMenu";
+import {
+  MobileAppBanner,
+  getMobilePlatform,
+} from "./components/app-download";
 
 const Home = () => {
   let [searchParams] = useSearchParams();
@@ -79,6 +83,8 @@ const Home = () => {
   });
 
   const isMobile = window.innerWidth <= 786;
+  // "ios" | "android" | null, from the user agent (not the window width).
+  const mobilePlatform = getMobilePlatform();
   const [isShowPer10kAsian, setIsShowPer10kAsian] = useState(false);
   const [incidents, setIncidents] = useState([]);
   const [selectedState, setSelectedState] = useState();
@@ -332,6 +338,7 @@ const Home = () => {
         />
       )}
       <Head />
+      <MobileAppBanner platform={mobilePlatform} />
       <UILoader blocking={loading}>
         <div className="header">
           <TopNavbar

@@ -1,0 +1,172 @@
+/* ---------- Store badges (official-style) ---------- */
+.store-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-width: 150px;
+  min-height: 46px;
+  padding: 4px 0.9rem 4px 0.7rem;
+  background: #000;
+  border: 1px solid #a6a6a6;
+  border-radius: 9px;
+  color: #fff !important;
+  text-decoration: none !important;
+  line-height: 1;
+  transition: border-color 0.15s ease, transform 0.15s ease;
+}
+.store-badge:hover,
+.store-badge:focus-visible {
+  border-color: #fef753;
+  transform: translateY(-1px);
+}
+.store-badge-icon {
+  display: inline-flex;
+  flex: 0 0 auto;
+  color: #fff;
+}
+.store-badge-text {
+  display: flex;
+  flex-direction: column;
+  text-align: left;
+}
+.store-badge-small {
+  font-size: 0.62rem;
+  letter-spacing: 0.02em;
+}
+.store-badge-large {
+  font-size: 1.2rem;
+  font-weight: 600;
+  margin-top: 2px;
+  white-space: nowrap;
+}
+
+/* ---------- Desktop header button + panel ---------- */
+.app-download-header {
+  position: relative;
+}
+/* Styled like the plain "Contact Us" link next to it. */
+.app-download-btn {
+  background: none;
+  border: none;
+  padding: 0;
+  color: #fff;
+  font: inherit;
+  cursor: pointer;
+  white-space: nowrap;
+}
+.app-download-btn:hover,
+.app-download-btn:focus-visible,
+.app-download-btn[aria-expanded="true"] {
+  text-decoration: underline;
+}
+.app-download-panel {
+  position: absolute;
+  top: calc(100% + 10px);
+  right: 0;
+  z-index: 3000;
+  width: max-content;
+  max-width: 90vw;
+  padding: 1rem 1.25rem;
+  background: #262a33;
+  border: 1px solid #3a3f4b;
+  border-radius: 12px;
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.55);
+  color: #fff;
+}
+.app-download-panel-head {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  margin-bottom: 0.9rem;
+}
+.app-download-icon {
+  width: 40px;
+  height: 40px;
+  border-radius: 10px;
+  flex: 0 0 auto;
+}
+.app-download-title {
+  font-size: 1.05rem;
+  font-weight: 600;
+  color: #fef753;
+}
+.app-download-panel-stores {
+  display: flex;
+  gap: 1.25rem;
+}
+.app-download-store {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.6rem;
+}
+.app-download-qr {
+  width: 120px;
+  height: 120px;
+  border-radius: 6px;
+  background: #fff;
+}
+.app-download-scan-hint {
+  margin-top: 0.75rem;
+  font-size: 0.8rem;
+  color: #9ea3ad;
+  text-align: center;
+}
+
+/* ---------- Mobile smart banner ---------- */
+.mobile-app-banner {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.6rem 0.75rem 0.6rem 0.4rem;
+  background: #fef753;
+  color: #111;
+}
+.mobile-app-banner-close {
+  flex: 0 0 auto;
+  width: 32px;
+  height: 32px;
+  border: none;
+  background: transparent;
+  color: #333;
+  font-size: 1.6rem;
+  line-height: 1;
+  padding: 0;
+}
+.mobile-app-banner-icon {
+  width: 44px;
+  height: 44px;
+  border-radius: 10px;
+  flex: 0 0 auto;
+}
+.mobile-app-banner-text {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+.mobile-app-banner-title {
+  font-weight: 700;
+  font-size: 0.95rem;
+  line-height: 1.2;
+}
+.mobile-app-banner-cta {
+  flex: 0 0 auto;
+  padding: 0.45rem 1rem;
+  border-radius: 999px;
+  background: #111;
+  color: #fef753 !important;
+  font-weight: 700;
+  text-decoration: none !important;
+  white-space: nowrap;
+}
+
+/* ---------- Mobile menu ---------- */
+.mobile-menu-app-links {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+  align-items: flex-start;
+}
+.mobile-menu-app-title {
+  color: #fef753;
+  font-weight: 600;
+}
