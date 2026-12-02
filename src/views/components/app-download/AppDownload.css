@@ -44,37 +44,20 @@
 .app-download-header {
   position: relative;
 }
+/* Styled like the plain "Contact Us" link next to it. */
 .app-download-btn {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.4rem;
-  background: transparent;
-  color: #fef753;
-  border: 1px solid #fef753;
-  padding: 7px 14px;
-  border-radius: 4px;
-  font-weight: bold;
+  background: none;
+  border: none;
+  padding: 0;
+  color: #fff;
+  font: inherit;
   cursor: pointer;
   white-space: nowrap;
 }
 .app-download-btn:hover,
+.app-download-btn:focus-visible,
 .app-download-btn[aria-expanded="true"] {
-  background: rgba(254, 247, 83, 0.12);
-}
-/* Narrower desktop windows: icon-only button so the site title keeps its
-   room. The label stays available to screen readers (and as a tooltip). */
-@media (max-width: 1100px) {
-  .app-download-btn {
-    padding: 7px 10px;
-  }
-  .app-download-btn-label {
-    position: absolute;
-    width: 1px;
-    height: 1px;
-    overflow: hidden;
-    clip: rect(0 0 0 0);
-    white-space: nowrap;
-  }
+  text-decoration: underline;
 }
 .app-download-panel {
   position: absolute;

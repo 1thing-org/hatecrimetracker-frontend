@@ -1,5 +1,4 @@
 import { useEffect, useRef, useState } from "react";
-import { FiSmartphone } from "react-icons/fi";
 import { useTranslation } from "react-i18next";
 import appIcon from "../../../assets/images/app/app-icon.png";
 import qrAppStore from "../../../assets/images/app/qr-app-store.svg";
@@ -60,11 +59,9 @@ export const AppDownloadButton = () => {
         className="app-download-btn"
         aria-expanded={open}
         aria-haspopup="dialog"
-        title={t("app_download.get_app")}
         onClick={() => setOpen((v) => !v)}
       >
-        <FiSmartphone size={16} aria-hidden="true" />
-        <span className="app-download-btn-label">{t("app_download.get_app")}</span>
+        {t("app_download.get_app")}
       </button>
       {open && (
         <div className="app-download-panel" role="dialog" aria-label={t("app_download.title")}>
