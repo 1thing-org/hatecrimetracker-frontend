@@ -126,10 +126,10 @@
     "success_done": "完成"
   },
   "app_download": {
+    "get_app": "下载 App",
     "badge_app_store": "前往下载",
     "badge_google_play": "前往下载",
     "title": "下载反亚裔仇恨犯罪追踪 App",
-    "subtitle": "随时查看事件、接收通知，并直接用手机举报事件。",
     "scan_hint": "用手机相机扫码下载",
     "qr_ios": "App Store 下载二维码",
     "qr_android": "Google Play 下载二维码",

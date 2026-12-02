@@ -35,7 +35,6 @@ import TimeToggle from "./components/time-toggle/TimeToggle";
 import TopNavbar from "./components/navbar/TopNavbar";
 import MobileMenu from "./components/navbar/MobileMenu";
 import {
-  AppDownloadSection,
   MobileAppBanner,
   getMobilePlatform,
 } from "./components/app-download";
@@ -360,7 +359,6 @@ const Home = () => {
           setSelectedLang={setSelectedLang}
           t={t}
         />
-        {!mobilePlatform && <AppDownloadSection />}
         <Row className="match-height">
           <Col xl="8" lg="6" md="12" className="left-panel">
             <div className="left-panel-wrapper">

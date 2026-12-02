@@ -1,4 +1,5 @@
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
+import { FiSmartphone } from "react-icons/fi";
 import { useTranslation } from "react-i18next";
 import appIcon from "../../../assets/images/app/app-icon.png";
 import qrAppStore from "../../../assets/images/app/qr-app-store.svg";
@@ -28,41 +29,73 @@ const rememberDismissal = () => {
   }
 };
 
-// Desktop / tablet: a strip under the header with both store badges and QR
-// codes so visitors can scan with their phone.
-export const AppDownloadSection = () => {
+// Desktop / tablet: a "Get the App" button in the header. Clicking it opens a
+// small panel with both store badges and QR codes, so it takes no space on
+// the page until someone asks for it.
+export const AppDownloadButton = () => {
   const { t } = useTranslation();
+  const [open, setOpen] = useState(false);
+  const wrapperRef = useRef(null);
+
+  useEffect(() => {
+    if (!open) return undefined;
+    const onPointerDown = (e) => {
+      if (wrapperRef.current && !wrapperRef.current.contains(e.target)) setOpen(false);
+    };
+    const onKeyDown = (e) => {
+      if (e.key === "Escape") setOpen(false);
+    };
+    document.addEventListener("mousedown", onPointerDown);
+    document.addEventListener("keydown", onKeyDown);
+    return () => {
+      document.removeEventListener("mousedown", onPointerDown);
+      document.removeEventListener("keydown", onKeyDown);
+    };
+  }, [open]);
+
   return (
-    <section className="app-download-section" aria-label={t("app_download.title")}>
-      <div className="app-download-intro">
-        <img src={appIcon} alt="" className="app-download-icon" />
-        <div>
-          <div className="app-download-title">{t("app_download.title")}</div>
-          <div className="app-download-subtitle">{t("app_download.subtitle")}</div>
+    <div className="app-download-header" ref={wrapperRef}>
+      <button
+        type="button"
+        className="app-download-btn"
+        aria-expanded={open}
+        aria-haspopup="dialog"
+        title={t("app_download.get_app")}
+        onClick={() => setOpen((v) => !v)}
+      >
+        <FiSmartphone size={16} aria-hidden="true" />
+        <span className="app-download-btn-label">{t("app_download.get_app")}</span>
+      </button>
+      {open && (
+        <div className="app-download-panel" role="dialog" aria-label={t("app_download.title")}>
+          <div className="app-download-panel-head">
+            <img src={appIcon} alt="" className="app-download-icon" />
+            <div className="app-download-title">{t("app_download.title")}</div>
+          </div>
+          <div className="app-download-panel-stores">
+            <div className="app-download-store">
+              <img
+                src={qrAppStore}
+                className="app-download-qr"
+                alt={t("app_download.qr_ios")}
+                title={t("app_download.qr_ios")}
+              />
+              <AppStoreBadge placement="header_panel" />
+            </div>
+            <div className="app-download-store">
+              <img
+                src={qrGooglePlay}
+                className="app-download-qr"
+                alt={t("app_download.qr_android")}
+                title={t("app_download.qr_android")}
+              />
+              <GooglePlayBadge placement="header_panel" />
+            </div>
+          </div>
+          <div className="app-download-scan-hint">{t("app_download.scan_hint")}</div>
         </div>
-      </div>
-      <div className="app-download-stores">
-        <div className="app-download-store">
-          <img
-            src={qrAppStore}
-            className="app-download-qr"
-            alt={t("app_download.qr_ios")}
-            title={t("app_download.qr_ios")}
-          />
-          <AppStoreBadge placement="desktop_section" />
-        </div>
-        <div className="app-download-store">
-          <img
-            src={qrGooglePlay}
-            className="app-download-qr"
-            alt={t("app_download.qr_android")}
-            title={t("app_download.qr_android")}
-          />
-          <GooglePlayBadge placement="desktop_section" />
-        </div>
-        <div className="app-download-scan-hint">{t("app_download.scan_hint")}</div>
-      </div>
-    </section>
+      )}
+    </div>
   );
 };
 

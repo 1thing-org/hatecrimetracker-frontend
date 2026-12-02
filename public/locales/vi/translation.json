@@ -126,10 +126,10 @@
     "success_done": "Hoàn tất"
   },
   "app_download": {
+    "get_app": "Tải ứng dụng",
     "badge_app_store": "Tải về trên",
     "badge_google_play": "Tải về trên",
     "title": "Tải ứng dụng Theo dõi Tội phạm Thù ghét",
-    "subtitle": "Theo dõi các vụ việc, nhận thông báo và báo cáo vụ việc ngay trên điện thoại của bạn.",
     "scan_hint": "Quét bằng camera điện thoại để tải về",
     "qr_ios": "Mã QR cho App Store",
     "qr_android": "Mã QR cho Google Play",

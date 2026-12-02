@@ -126,10 +126,10 @@
     "success_done": "完了"
   },
   "app_download": {
+    "get_app": "アプリを入手",
     "badge_app_store": "ダウンロード",
     "badge_google_play": "ダウンロード",
     "title": "ヘイトクライム・トラッカーのアプリを入手",
-    "subtitle": "事件の確認、通知の受け取り、事件の報告がスマートフォンから簡単にできます。",
     "scan_hint": "スマートフォンのカメラでスキャンしてダウンロード",
     "qr_ios": "App Store 用QRコード",
     "qr_android": "Google Play 用QRコード",

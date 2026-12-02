@@ -40,72 +40,94 @@
   white-space: nowrap;
 }
 
-/* ---------- Desktop download section ---------- */
-.app-download-section {
-  display: flex;
+/* ---------- Desktop header button + panel ---------- */
+.app-download-header {
+  position: relative;
+}
+.app-download-btn {
+  display: inline-flex;
   align-items: center;
-  justify-content: space-between;
-  flex-wrap: wrap;
-  gap: 1rem 2rem;
-  margin: 0 1rem 1rem;
-  padding: 1rem 1.5rem;
-  background: linear-gradient(90deg, #262a33 0%, #1f2229 100%);
+  gap: 0.4rem;
+  background: transparent;
+  color: #fef753;
+  border: 1px solid #fef753;
+  padding: 7px 14px;
+  border-radius: 4px;
+  font-weight: bold;
+  cursor: pointer;
+  white-space: nowrap;
+}
+.app-download-btn:hover,
+.app-download-btn[aria-expanded="true"] {
+  background: rgba(254, 247, 83, 0.12);
+}
+/* Narrower desktop windows: icon-only button so the site title keeps its
+   room. The label stays available to screen readers (and as a tooltip). */
+@media (max-width: 1100px) {
+  .app-download-btn {
+    padding: 7px 10px;
+  }
+  .app-download-btn-label {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+  }
+}
+.app-download-panel {
+  position: absolute;
+  top: calc(100% + 10px);
+  right: 0;
+  z-index: 3000;
+  width: max-content;
+  max-width: 90vw;
+  padding: 1rem 1.25rem;
+  background: #262a33;
   border: 1px solid #3a3f4b;
-  border-left: 4px solid #fef753;
   border-radius: 12px;
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.55);
   color: #fff;
 }
-.app-download-intro {
+.app-download-panel-head {
   display: flex;
   align-items: center;
-  gap: 1rem;
-  min-width: 0;
+  gap: 0.75rem;
+  margin-bottom: 0.9rem;
 }
 .app-download-icon {
-  width: 56px;
-  height: 56px;
-  border-radius: 13px;
+  width: 40px;
+  height: 40px;
+  border-radius: 10px;
   flex: 0 0 auto;
 }
 .app-download-title {
-  font-size: 1.25rem;
+  font-size: 1.05rem;
   font-weight: 600;
   color: #fef753;
 }
-.app-download-subtitle {
-  font-size: 0.95rem;
-  color: #c9ccd3;
-  margin-top: 0.2rem;
-}
-.app-download-stores {
+.app-download-panel-stores {
   display: flex;
-  align-items: center;
   gap: 1.25rem;
-  flex-wrap: wrap;
 }
 .app-download-store {
   display: flex;
+  flex-direction: column;
   align-items: center;
   gap: 0.6rem;
 }
 .app-download-qr {
-  width: 72px;
-  height: 72px;
+  width: 120px;
+  height: 120px;
   border-radius: 6px;
   background: #fff;
 }
 .app-download-scan-hint {
+  margin-top: 0.75rem;
   font-size: 0.8rem;
   color: #9ea3ad;
-  max-width: 9rem;
-}
-
-/* Narrow (non-phone) windows: drop the QR codes, keep the badges. */
-@media (max-width: 1100px) {
-  .app-download-qr,
-  .app-download-scan-hint {
-    display: none;
-  }
+  text-align: center;
 }
 
 /* ---------- Mobile smart banner ---------- */

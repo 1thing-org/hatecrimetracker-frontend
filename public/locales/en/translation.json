@@ -126,10 +126,10 @@
     "success_done": "Done"
   },
   "app_download": {
+    "get_app": "Get the App",
     "badge_app_store": "Download on the",
     "badge_google_play": "GET IT ON",
     "title": "Get the Hate Crime Tracker app",
-    "subtitle": "Track incidents, get notifications, and report incidents right from your phone.",
     "scan_hint": "Scan with your phone camera to download",
     "qr_ios": "QR code for the App Store",
     "qr_android": "QR code for Google Play",

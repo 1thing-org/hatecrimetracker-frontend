@@ -126,10 +126,10 @@
     "success_done": "Tapos na"
   },
   "app_download": {
+    "get_app": "Kunin ang App",
     "badge_app_store": "I-download sa",
     "badge_google_play": "KUNIN SA",
     "title": "Kunin ang Hate Crime Tracker app",
-    "subtitle": "Subaybayan ang mga insidente, makatanggap ng mga abiso, at mag-ulat ng insidente mula mismo sa iyong telepono.",
     "scan_hint": "I-scan gamit ang camera ng iyong telepono para i-download",
     "qr_ios": "QR code para sa App Store",
     "qr_android": "QR code para sa Google Play",

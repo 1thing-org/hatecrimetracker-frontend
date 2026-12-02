@@ -1,6 +1,7 @@
 import logo from "../../../assets/images/logo/logo.png";
 import { SelectPicker } from "rsuite";
 import ReportIncident from "../report-incident";
+import { AppDownloadButton } from "../app-download";
 import "./Navbar.css";
 
 const TopNavbar = ({
@@ -23,6 +24,7 @@ const TopNavbar = ({
       {deviceSize > 786 ? (
         <div className="controls-section">
           <ReportIncident />
+          <AppDownloadButton />
           <a
             href="https://docs.google.com/forms/d/1pWp89Y6EThMHml1jYGkDj5J0YFO74K_37sIlOHKkWo0"
             target="_blank"

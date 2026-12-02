@@ -126,10 +126,10 @@
     "success_done": "완료"
   },
   "app_download": {
+    "get_app": "앱 받기",
     "badge_app_store": "다운로드하기",
     "badge_google_play": "다운로드하기",
     "title": "증오 범죄 추적기 앱 받기",
-    "subtitle": "휴대폰에서 사건을 확인하고, 알림을 받고, 바로 사건을 신고하세요.",
     "scan_hint": "휴대폰 카메라로 스캔하여 다운로드",
     "qr_ios": "App Store QR 코드",
     "qr_android": "Google Play QR 코드",
