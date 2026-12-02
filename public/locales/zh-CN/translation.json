@@ -124,5 +124,16 @@
     "success_p1": "我们的志愿者很想进一步了解您报告的事件。如果您愿意,请告诉我们联系您的最佳方式。您的信息将帮助我们提高数据质量。",
     "success_box": "我们非常感激您愿意分享这些信息,这对于增进我们的理解以及提高我们为社区提供的资源质量起着重要作用。感谢您的支持。",
     "success_done": "完成"
+  },
+  "app_download": {
+    "title": "下载反亚裔仇恨犯罪追踪 App",
+    "subtitle": "随时查看事件、接收通知，并直接用手机举报事件。",
+    "scan_hint": "用手机相机扫码下载",
+    "qr_ios": "App Store 下载二维码",
+    "qr_android": "Google Play 下载二维码",
+    "banner_title": "反亚裔仇恨犯罪追踪 App",
+    "banner_subtitle": "在 {{store}} 免费下载 · 通知与便捷举报",
+    "get": "下载",
+    "dismiss": "关闭"
   }
 }

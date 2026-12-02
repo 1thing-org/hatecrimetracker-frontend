@@ -124,5 +124,16 @@
     "success_p1": "Our volunteers are keen to learn more about the incident you reported. If you're willing, please let us know the best way to contact you. Your insights will help improve our information quality.",
     "success_box": "We truly value your willingness to share this information, as it plays an important role in enhancing our understanding and the quality of resources we offer to the community. We appreciate your support.",
     "success_done": "Done"
+  },
+  "app_download": {
+    "title": "Get the Hate Crime Tracker app",
+    "subtitle": "Track incidents, get notifications, and report incidents right from your phone.",
+    "scan_hint": "Scan with your phone camera to download",
+    "qr_ios": "QR code for the App Store",
+    "qr_android": "QR code for Google Play",
+    "banner_title": "Hate Crime Tracker app",
+    "banner_subtitle": "Free on {{store}} · notifications & easy reporting",
+    "get": "Get",
+    "dismiss": "Close"
   }
 }

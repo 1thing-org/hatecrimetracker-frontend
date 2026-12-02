@@ -1,0 +1,172 @@
+/* ---------- Store badges (official-style) ---------- */
+.store-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-width: 150px;
+  height: 46px;
+  padding: 0 0.9rem 0 0.7rem;
+  background: #000;
+  border: 1px solid #a6a6a6;
+  border-radius: 9px;
+  color: #fff !important;
+  text-decoration: none !important;
+  line-height: 1;
+  transition: border-color 0.15s ease, transform 0.15s ease;
+}
+.store-badge:hover,
+.store-badge:focus-visible {
+  border-color: #fef753;
+  transform: translateY(-1px);
+}
+.store-badge-icon {
+  display: inline-flex;
+  flex: 0 0 auto;
+  color: #fff;
+}
+.store-badge-text {
+  display: flex;
+  flex-direction: column;
+  text-align: left;
+}
+.store-badge-small {
+  font-size: 0.62rem;
+  letter-spacing: 0.02em;
+}
+.store-badge-large {
+  font-size: 1.2rem;
+  font-weight: 600;
+  margin-top: 2px;
+  white-space: nowrap;
+}
+
+/* ---------- Desktop download section ---------- */
+.app-download-section {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 1rem 2rem;
+  margin: 0 1rem 1rem;
+  padding: 1rem 1.5rem;
+  background: linear-gradient(90deg, #262a33 0%, #1f2229 100%);
+  border: 1px solid #3a3f4b;
+  border-left: 4px solid #fef753;
+  border-radius: 12px;
+  color: #fff;
+}
+.app-download-intro {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  min-width: 0;
+}
+.app-download-icon {
+  width: 56px;
+  height: 56px;
+  border-radius: 13px;
+  flex: 0 0 auto;
+}
+.app-download-title {
+  font-size: 1.25rem;
+  font-weight: 600;
+  color: #fef753;
+}
+.app-download-subtitle {
+  font-size: 0.95rem;
+  color: #c9ccd3;
+  margin-top: 0.2rem;
+}
+.app-download-stores {
+  display: flex;
+  align-items: center;
+  gap: 1.25rem;
+  flex-wrap: wrap;
+}
+.app-download-store {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+}
+.app-download-qr {
+  width: 72px;
+  height: 72px;
+  border-radius: 6px;
+  background: #fff;
+}
+.app-download-scan-hint {
+  font-size: 0.8rem;
+  color: #9ea3ad;
+  max-width: 9rem;
+}
+
+/* Narrow (non-phone) windows: drop the QR codes, keep the badges. */
+@media (max-width: 1100px) {
+  .app-download-qr,
+  .app-download-scan-hint {
+    display: none;
+  }
+}
+
+/* ---------- Mobile smart banner ---------- */
+.mobile-app-banner {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.6rem 0.75rem 0.6rem 0.4rem;
+  background: #fef753;
+  color: #111;
+}
+.mobile-app-banner-close {
+  flex: 0 0 auto;
+  width: 32px;
+  height: 32px;
+  border: none;
+  background: transparent;
+  color: #333;
+  font-size: 1.6rem;
+  line-height: 1;
+  padding: 0;
+}
+.mobile-app-banner-icon {
+  width: 44px;
+  height: 44px;
+  border-radius: 10px;
+  flex: 0 0 auto;
+}
+.mobile-app-banner-text {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+.mobile-app-banner-title {
+  font-weight: 700;
+  font-size: 0.95rem;
+  line-height: 1.2;
+}
+.mobile-app-banner-subtitle {
+  font-size: 0.8rem;
+  line-height: 1.25;
+  color: #333;
+}
+.mobile-app-banner-cta {
+  flex: 0 0 auto;
+  padding: 0.45rem 1rem;
+  border-radius: 999px;
+  background: #111;
+  color: #fef753 !important;
+  font-weight: 700;
+  text-decoration: none !important;
+  white-space: nowrap;
+}
+
+/* ---------- Mobile menu ---------- */
+.mobile-menu-app-links {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+  align-items: flex-start;
+}
+.mobile-menu-app-title {
+  color: #fef753;
+  font-weight: 600;
+}
