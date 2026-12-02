@@ -134,7 +134,6 @@
     "qr_ios": "App Store-ийн QR код",
     "qr_android": "Google Play-ийн QR код",
     "banner_title": "Үзэн ядалтын гэмт хэргийн бүртгэл апп",
-    "banner_subtitle": "{{store}}-д үнэгүй · мэдэгдэл ба хялбар мэдээлэх",
     "get": "Татах",
     "dismiss": "Хаах"
   }

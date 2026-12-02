@@ -134,7 +134,6 @@
     "qr_ios": "QR code for the App Store",
     "qr_android": "QR code for Google Play",
     "banner_title": "Hate Crime Tracker app",
-    "banner_subtitle": "Free on {{store}} · notifications & easy reporting",
     "get": "Get",
     "dismiss": "Close"
   }

@@ -143,11 +143,6 @@
   font-size: 0.95rem;
   line-height: 1.2;
 }
-.mobile-app-banner-subtitle {
-  font-size: 0.8rem;
-  line-height: 1.25;
-  color: #333;
-}
 .mobile-app-banner-cta {
   flex: 0 0 auto;
   padding: 0.45rem 1rem;

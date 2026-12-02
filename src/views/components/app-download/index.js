@@ -80,7 +80,6 @@ export const MobileAppBanner = ({ platform }) => {
     rememberDismissal();
     setVisible(false);
   };
-  const storeName = platform === "ios" ? "App Store" : "Google Play";
 
   return (
     <div className="mobile-app-banner" role="region" aria-label={t("app_download.title")}>
@@ -95,9 +94,6 @@ export const MobileAppBanner = ({ platform }) => {
       <img src={appIcon} alt="" className="mobile-app-banner-icon" />
       <div className="mobile-app-banner-text">
         <div className="mobile-app-banner-title">{t("app_download.banner_title")}</div>
-        <div className="mobile-app-banner-subtitle">
-          {t("app_download.banner_subtitle", { store: storeName })}
-        </div>
       </div>
       <a
         className="mobile-app-banner-cta"
