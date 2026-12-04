@@ -22,8 +22,11 @@ yarn start
 
 # Deployment
 
-`./deploy`
-- creates a production build / minified (not needed at this stage)
+`./deploy.sh`
+- creates a production build and uploads it to `gs://hatecrimetracker` (needs `gcloud`/`gsutil` signed in with access to the `hate-crime-tracker` project)
+- uploads hashed files in `static/` first, then the other files, then `index.html` last, so the live site never points at missing files
+- sets `Cache-Control: no-cache` on `index.html`, translations and other unhashed files, so changes show up right away; hashed files are cached for a year
+- never deletes anything, so old hashed files pile up in `static/` (about 10 MB per deploy) and can be cleaned up by hand now and then
 
 # Other notes
 When configure Google Cloud Bucket to hold static files, make sure in the website configuration, 

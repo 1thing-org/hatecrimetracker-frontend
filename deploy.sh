@@ -1,5 +1,46 @@
+#!/usr/bin/env bash
+# Build the site and publish it to the GCS bucket behind
+# https://hatecrimetracker.1thing.org without a broken-page window.
+#
+# Why this order:
+# - Files under build/static/ have a content hash in their name, so a new
+#   build never overwrites an old one. They go up first, with a long cache.
+# - Everything else (locales, data/news JSON, manifest, images) keeps the
+#   same name between builds. It goes up next with "no-cache", so browsers
+#   and the CDN re-check it and new translations show up at once.
+# - index.html goes up last, also "no-cache". Until it lands, visitors get
+#   the old page, whose JS is still in the bucket; after, the new page, whose
+#   JS is already there.
+# - Nothing is deleted. Old hashed files stay so open tabs and any cached old
+#   page keep working (a build adds roughly 10 MB). To clean them up later,
+#   delete objects under static/ that are not in a recent build.
+set -euo pipefail
+cd "$(dirname "$0")"
+
+BUCKET="${BUCKET:-gs://hatecrimetracker}"
+PROJECT="hate-crime-tracker"
+HASHED_CACHE="Cache-Control:public, max-age=31536000, immutable"
+NO_CACHE="Cache-Control:no-cache"
+
 yarn build
-gcloud config set project hate-crime-tracker
+
+gcloud config set project "$PROJECT"
+
 # Do not try -m for parallel deployment. It is not reliable and often stuck.
-gsutil rm -r gs://hatecrimetracker/*
-gsutil cp -R build/* gs://hatecrimetracker
+
+# 1. Hashed JS/CSS/media.
+gsutil -h "$HASHED_CACHE" cp -R build/static "$BUCKET/"
+
+# 2. Everything else except index.html.
+for f in build/*; do
+  name="$(basename "$f")"
+  case "$name" in
+    static | index.html) continue ;;
+  esac
+  gsutil -h "$NO_CACHE" cp -R "$f" "$BUCKET/"
+done
+
+# 3. index.html last.
+gsutil -h "$NO_CACHE" cp build/index.html "$BUCKET/index.html"
+
+echo "Deployed to $BUCKET"
