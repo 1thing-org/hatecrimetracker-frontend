@@ -1,6 +1,5 @@
-import UILoader from "./components/ui-loader";
 import moment from "moment";
-import { useEffect, useState } from "react";
+import { Suspense, lazy, useEffect, useRef, useState } from "react";
 import {
   Card,
   CardBody,
@@ -8,13 +7,13 @@ import {
   FormGroup,
   Label,
   Row,
+  Spinner,
 } from "reactstrap";
 import "rsuite/dist/rsuite.min.css";
 import * as incidentsService from "../services/incidents";
 import DateRangeSelector from "./DateRangeSelector";
 import IncidentCountTable from "./IncidentCountTable";
 import IncidentList from "./IncidentList";
-import IncidentMap from "./IncidentMap";
 import StateSelection from "./StateSelection";
 import { useLocation, useNavigate } from "react-router-dom";
 import { getValidState, isObjEmpty } from "../utility/Utils";
@@ -38,6 +37,15 @@ import {
   MobileAppBanner,
   getMobilePlatform,
 } from "./components/app-download";
+
+// Lazy-load the heavy amCharts map chunk so the rest of the page and API data
+// can render immediately while map geodata streams in parallel.
+const IncidentMap = lazy(() => import("./IncidentMap"));
+
+const isAbortError = (err) =>
+  err?.name === "CanceledError" ||
+  err?.name === "AbortError" ||
+  err?.code === "ERR_CANCELED";
 
 const Home = () => {
   let [searchParams] = useSearchParams();
@@ -87,8 +95,19 @@ const Home = () => {
   const mobilePlatform = getMobilePlatform();
   const [isShowPer10kAsian, setIsShowPer10kAsian] = useState(false);
   const [incidents, setIncidents] = useState([]);
-  const [selectedState, setSelectedState] = useState();
-  const [dateRange, setDateRange] = useState();
+  // Initialize state and dateRange synchronously from URL params so the first
+  // render triggers a single coordinated data fetch instead of double-fetching.
+  const [selectedState, setSelectedState] = useState(() =>
+    getValidState(searchParams.get("state"))
+  );
+  const [dateRange, setDateRange] = useState(() =>
+    isObjEmpty(searchParams.get("from"))
+      ? [moment().subtract(1, "years").toDate(), new Date()]
+      : [
+          moment(searchParams.get("from")).toDate(),
+          moment(searchParams.get("to")).toDate(),
+        ]
+  );
   const [isFirstLoadData, setIsFirstLoadData] = useState(true);
   const [deviceSize, changeDeviceSize] = useState(window.innerWidth);
   const [incidentTimeSeries, setIncidentTimeSeries] = useState([
@@ -103,9 +122,12 @@ const Home = () => {
   // The map uses this when the Show User Reported Incidents toggle is on,
   // so the tooltip can split out news vs user-reported counts.
   const [incidentBreakdown, setIncidentBreakdown] = useState({});
-  const [loading, setLoading] = useState(false);
+  const [statsLoading, setStatsLoading] = useState(false);
+  const [incidentsLoading, setIncidentsLoading] = useState(false);
   const [isShare, setIsShare] = useState(false);
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
+  const lastStatsKeyRef = useRef(null);
+  const lastMapKeyRef = useRef(null);
   const setSelectedLang = (lang_code) => {
     console.log('Setting language to:', lang_code);
     setCookie("lang", lang_code);
@@ -149,57 +171,6 @@ const Home = () => {
     return new_stats;
   };
 
-  const loadData = (updateMap = false) => {
-    if (dateRange?.length !== 2) return;
-
-    setLoading(true);
-
-    // Call incident based on current toggle state
-    const incidentType = showSelfReport ? "both" : "news";
-    incidentsService.getIncidents(dateRange[0], dateRange[1], selectedState, selectedLangCode, "approved", incidentType)
-      .then((allIncidents) => {
-        const sortedIncidents = allIncidents.sort((a, b) =>
-          moment(b.incident_time).valueOf() - moment(a.incident_time).valueOf()
-        );
-        setIncidents(sortedIncidents);
-      });
-
-    incidentsService
-      .getStats(dateRange[0], dateRange[1], selectedState, "approved", incidentType)
-      .then((response) => {
-        // Defensive check for malformed response
-        if (!response || typeof response !== "object") {
-          setLoading(false);
-          return;
-        }
-
-        // Handle new field names
-        const dailyStats = response.daily_statistics || {};
-        const monthlyStats = response.monthly_statistics || {};
-        const totalStats = response.insights || {};
-
-        const timeSeries = buildTimeSeries(
-          dailyStats,
-          dateRange[0],
-          dateRange[1],
-          monthlyStats
-        );
-
-        setIncidentTimeSeries(timeSeries);
-
-        if (updateMap) {
-          if (Object.keys(totalStats).length > 0) {
-            setIncidentAggregated(getAggregatedTotalByState(totalStats));
-            // Keep the raw {news, self_report} breakdown around so the
-            // map tooltip can show both counts when the toggle is on.
-            setIncidentBreakdown(totalStats);
-          }
-        }
-        setLoading(false);
-        setIsFirstLoadData(false);
-      });
-  };
-
   const generateUrl = (from, to, state, lang) => {
     return `/home?from=${moment(from).format("YYYY-MM-DD")}&to=${moment(
       to
@@ -235,33 +206,136 @@ const Home = () => {
       selectedState,
       selectedLangCode
     );
-
-    navigate(newurl);
+    const isInitialUrl = isObjEmpty(searchParams.get("from"));
+    navigate(newurl, isInitialUrl ? { replace: true } : undefined);
   };
 
+  // Sync browser back/forward navigation into component state when URL params differ.
   useEffect(() => {
-    if (isParameterChanged()) {
-      const defaultDateRange = isObjEmpty(searchParams.get("from"))
-        ? [moment().subtract(1, "years").toDate(), new Date()]
-        : [
-          moment(searchParams.get("from")).toDate(),
-          moment(searchParams.get("to")).toDate(),
-        ];
+    const urlFrom = searchParams.get("from");
+    const urlTo = searchParams.get("to");
+    const urlState = getValidState(searchParams.get("state"));
+    const urlLang = searchParams.get("lang");
 
-      setSelectedState(getValidState(searchParams.get("state")));
-      setDateRange(defaultDateRange);
+    if (urlLang && urlLang !== selectedLangCode) {
+      setSelectedLangCode(urlLang);
     }
-  }, [location]);
+    if (!isObjEmpty(urlFrom) && !isObjEmpty(urlTo)) {
+      if (urlState !== selectedState) {
+        setSelectedState(urlState);
+      }
+      const curFrom = moment(dateRange[0]).format("YYYY-MM-DD");
+      const curTo = moment(dateRange[1]).format("YYYY-MM-DD");
+      if (urlFrom !== curFrom || urlTo !== curTo) {
+        setDateRange([moment(urlFrom).toDate(), moment(urlTo).toDate()]);
+      }
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [location.search]);
+
   useEffect(() => {
     changeLanguage(selectedLangCode);
-    loadData();
-    saveHistory();
-  }, [selectedState, selectedLangCode]);
-  //update both incidents and map
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [selectedLangCode]);
+
+  // Single consolidated effect for loading incidents & stats with AbortController.
+  // Eliminates duplicate fetches on mount and skips /stats when only language changed.
   useEffect(() => {
-    loadData(true);
+    if (dateRange?.length !== 2) return;
+
     saveHistory();
-  }, [dateRange]);
+
+    const controller = new AbortController();
+    const incidentType = showSelfReport ? "both" : "news";
+    const fromKey = moment(dateRange[0]).format("YYYY-MM-DD");
+    const toKey = moment(dateRange[1]).format("YYYY-MM-DD");
+    const mapKey = `${fromKey}|${toKey}|${incidentType}`;
+    const statsKey = `${mapKey}|${selectedState || ""}`;
+    const shouldFetchStats = statsKey !== lastStatsKeyRef.current;
+    const shouldUpdateMap = mapKey !== lastMapKeyRef.current;
+
+    setIncidentsLoading(true);
+    incidentsService
+      .getIncidents(
+        dateRange[0],
+        dateRange[1],
+        selectedState,
+        selectedLangCode,
+        "approved",
+        incidentType,
+        false,
+        100000,
+        controller.signal
+      )
+      .then((allIncidents) => {
+        const sortedIncidents = allIncidents.sort(
+          (a, b) => Date.parse(b.incident_time) - Date.parse(a.incident_time)
+        );
+        setIncidents(sortedIncidents);
+        setIncidentsLoading(false);
+      })
+      .catch((err) => {
+        if (!isAbortError(err)) {
+          console.error("Error loading incidents:", err);
+          setIncidentsLoading(false);
+        }
+      });
+
+    if (shouldFetchStats) {
+      setStatsLoading(true);
+      incidentsService
+        .getStats(
+          dateRange[0],
+          dateRange[1],
+          selectedState,
+          "approved",
+          incidentType,
+          controller.signal
+        )
+        .then((response) => {
+          if (!response || typeof response !== "object") {
+            setStatsLoading(false);
+            return;
+          }
+
+          lastStatsKeyRef.current = statsKey;
+
+          const dailyStats = response.daily_statistics || {};
+          const monthlyStats = response.monthly_statistics || {};
+          const totalStats = response.insights || {};
+
+          const timeSeries = buildTimeSeries(
+            dailyStats,
+            dateRange[0],
+            dateRange[1],
+            monthlyStats
+          );
+
+          setIncidentTimeSeries(timeSeries);
+
+          if (shouldUpdateMap) {
+            lastMapKeyRef.current = mapKey;
+            if (Object.keys(totalStats).length > 0) {
+              setIncidentAggregated(getAggregatedTotalByState(totalStats));
+              setIncidentBreakdown(totalStats);
+            }
+          }
+          setStatsLoading(false);
+          setIsFirstLoadData(false);
+        })
+        .catch((err) => {
+          if (!isAbortError(err)) {
+            console.error("Error loading stats:", err);
+            setStatsLoading(false);
+          }
+        });
+    }
+
+    return () => {
+      controller.abort();
+    };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [dateRange, selectedState, selectedLangCode, showSelfReport]);
 
   useEffect(() => {
     const resizeW = () => {
@@ -303,12 +377,7 @@ const Home = () => {
     return result;
   };
 
-  // Reload data when toggle changes
-  useEffect(() => {
-    if (dateRange?.length === 2) {
-      loadData(true);
-    }
-  }, [showSelfReport]);
+  const isLoading = statsLoading || incidentsLoading;
 
   return (
     <>
@@ -339,7 +408,7 @@ const Home = () => {
       )}
       <Head />
       <MobileAppBanner platform={mobilePlatform} />
-      <UILoader blocking={loading}>
+      <div>
         <div className="header">
           <TopNavbar
             deviceSize={deviceSize}
@@ -386,7 +455,10 @@ const Home = () => {
 
               <div className="incident-controls">
                 <div className="incident-count-title">
-                  <h4 style={{ color: 'white' }}>{t('incidents_have_been_reported', { count: incidents.length })}</h4>
+                  <h4 style={{ color: 'white', display: 'inline-flex', alignItems: 'center', gap: '8px' }}>
+                    {t('incidents_have_been_reported', { count: incidents.length })}
+                    {isLoading && <Spinner size="sm" color="warning" aria-label="Loading" />}
+                  </h4>
                 </div>
                 <SelfReportToggle
                   isOn={showSelfReport}
@@ -410,15 +482,17 @@ const Home = () => {
                   </div>
 
                   <div className="map-container">
-                    <IncidentMap
-                      mapData={incidentAggregated}
-                      mapBreakdown={incidentBreakdown}
-                      showSelfReport={showSelfReport}
-                      selectedState={selectedState}
-                      lang={i18n.language}
-                      showPer10KAsian={isShowPer10kAsian}
-                      stateToggled={stateToggled}
-                    />
+                    <Suspense fallback={<div style={{ minHeight: 300, display: "flex", alignItems: "center", justifyContent: "center" }}><Spinner color="warning" /></div>}>
+                      <IncidentMap
+                        mapData={incidentAggregated}
+                        mapBreakdown={incidentBreakdown}
+                        showSelfReport={showSelfReport}
+                        selectedState={selectedState}
+                        lang={i18n.language}
+                        showPer10KAsian={isShowPer10kAsian}
+                        stateToggled={stateToggled}
+                      />
+                    </Suspense>
                   </div>
                 </div>
                 {/* Mobile: Legend below map */}
@@ -470,8 +544,14 @@ const Home = () => {
                             <CardTitle>Hate Crime Incidents</CardTitle>
                         </CardHeader> */}
               <CardBody className="incident-list-card">
-                {/* Pass showSelfReport, so that when toggle on, news and self-report tag will show */}
-                <IncidentList data={incidents} showSelfReport={showSelfReport} />
+                {incidentsLoading && incidents.length === 0 ? (
+                  <div className="d-flex justify-content-center py-4">
+                    <Spinner color="warning" />
+                  </div>
+                ) : (
+                  /* Pass showSelfReport, so that when toggle on, news and self-report tag will show */
+                  <IncidentList data={incidents} showSelfReport={showSelfReport} />
+                )}
               </CardBody>
             </Card>
           </Col>
@@ -521,7 +601,7 @@ const Home = () => {
             </div>
           </div>
         </div>
-      </UILoader>
+      </div>
     </>
   );
 };
