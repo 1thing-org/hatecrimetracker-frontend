@@ -17,6 +17,12 @@ export default class JwtService {
     // ** Request Interceptor
     axios.interceptors.request.use(
       config => {
+        // Keep public read-only GETs free of Authorization so they stay CORS
+        // Simple Requests (no OPTIONS preflight) and can hit browser/CDN caches.
+        if (this.isPublicReadRequest(config)) {
+          return config
+        }
+
         // ** Get token from localStorage
         const accessToken = this.getToken()
 
@@ -68,6 +74,25 @@ export default class JwtService {
     )
   }
 
+  isPublicReadRequest(config) {
+    const method = (config?.method || 'get').toLowerCase()
+    if (method !== 'get') return false
+    const rawUrl = config?.url || ''
+    try {
+      const parsed = new URL(rawUrl, window.location.origin)
+      const path = parsed.pathname
+      if (path !== '/incidents' && path !== '/stats') {
+        return false
+      }
+      const skipCache = (parsed.searchParams.get('skip_cache') || '').toLowerCase() === 'true'
+      if (skipCache) return false
+      const status = parsed.searchParams.get('self_report_status') || ''
+      return status === '' || status === 'approved'
+    } catch (e) {
+      return false
+    }
+  }
+
   onAccessTokenFetched(accessToken) {
     this.subscribers = this.subscribers.filter(callback => callback(accessToken))
   }
@@ -86,6 +111,10 @@ export default class JwtService {
 
   setToken(value) {
     localStorage.setItem(this.jwtConfig.storageTokenKeyName, value)
+  }
+
+  removeToken() {
+    localStorage.removeItem(this.jwtConfig.storageTokenKeyName)
   }
 
   setRefreshToken(value) {
