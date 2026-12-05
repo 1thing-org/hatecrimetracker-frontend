@@ -49,7 +49,6 @@ const IncidentListPage = () => {
 	const location = useLocation();
 	const initialQuery = parseQueryString(location.search);
 	const [incidents, setIncidents] = useState([]);
-	const [news, setNews] = useState([]);
 	const [currentPage, setCurrentPage] = useState(initialQuery.page);
 	const [totalPages, setTotalPages] = useState(1);
 	const [isSmallScreen, setIsSmallScreen] = useState(window.innerWidth < 768);
@@ -110,8 +109,6 @@ const IncidentListPage = () => {
 			// save (reloadKey > 0), so the row's new status is guaranteed
 			// fresh even if a stale cache entry survived the upsert flush.
 			loadIncidents(currentPage, statusFilter, reloadKey > 0);
-		} else if (selectedTab === 'news') {
-			loadNews(currentPage);
 		}
 
 		const handleResize = () => {
@@ -176,19 +173,6 @@ const IncidentListPage = () => {
 					`Please try again.`
 				);
 			}
-		}
-	};
-
-	const loadNews = async (page) => {
-		try {
-			const response = await fetch("/news.json");
-			const data = await response.json();
-			const startIndex = (page - 1) * 7;
-			const selectedNews = data.news.slice(startIndex, startIndex + 7);
-			setNews(selectedNews);
-			setTotalPages(Math.ceil(data.news.length / 7));
-		} catch (error) {
-			console.error("Error loading news:", error);
 		}
 	};
 
