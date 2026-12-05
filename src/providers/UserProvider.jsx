@@ -1,46 +1,54 @@
 import axios from "axios";
 import React, { Component, createContext } from "react";
 import { auth } from "../firebase";
-import useJwt from '../utility/auth/jwt/useJwt'
+import JwtService from '../utility/auth/jwt/jwtService'
 import appConfig from "../configs/appConfig";
 export const UserContext = createContext({ user: null });
+const jwt = new JwtService({});
+
 class UserProvider extends Component {
     state = {
         user: null
     };
-    
-    async componentDidMount() {
-        auth.onAuthStateChanged(async userAuth => {
 
+    checkedAdminUid = null;
+    unsubscribeIdToken = null;
+
+    componentDidMount() {
+        this.unsubscribeIdToken = auth.onIdTokenChanged(async userAuth => {
             if (userAuth) {
-                let user = null
-                const { email, displayName, photoURL } = userAuth;
-                const { jwt } = useJwt({})
-                userAuth.getIdToken().then( (token) => {
+                const { uid, email, displayName, photoURL } = userAuth;
+                try {
+                    const token = await userAuth.getIdToken();
                     jwt.setToken(token);
-                    user = { email, displayName, photoURL };
-                    axios.get(appConfig.api_endpoint + "/isadmin",
-                    {
-                        headers: {
-                            "Access-Control-Allow-Origin": "false",
-                            "strict-origin-when-cross-origin": "false"
-                        }
-                    }).then(response => {
-                        if (response.data.is_admin) {
-                            user.isadmin = true;
-                        }
-                        this.setState({ user });
-                    }).catch(e => {
-                        console.log("Error checking if current user is admin:" + e);
-                    });
-                })                
-            }
-            else {
-                this.setState({ user : null });
+                    // Only hit /isadmin on first sign-in or user switch; routine
+                    // hourly token refreshes just update localStorage silently.
+                    if (this.checkedAdminUid === uid && this.state.user) {
+                        return;
+                    }
+                    const user = { email, displayName, photoURL };
+                    const response = await axios.get(appConfig.api_endpoint + "/isadmin");
+                    if (response.data && response.data.is_admin) {
+                        user.isadmin = true;
+                    }
+                    this.checkedAdminUid = uid;
+                    this.setState({ user });
+                } catch (e) {
+                    console.log("Error checking if current user is admin:" + e);
+                    this.setState({ user: { email, displayName, photoURL } });
+                }
+            } else {
+                this.checkedAdminUid = null;
+                localStorage.removeItem(jwt.jwtConfig.storageTokenKeyName);
+                this.setState({ user: null });
             }
         });
+    }
 
-
+    componentWillUnmount() {
+        if (this.unsubscribeIdToken) {
+            this.unsubscribeIdToken();
+        }
     }
     // constructor(props, context) {
     //     super(props, context);

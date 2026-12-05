@@ -26,7 +26,10 @@ const IncidentAdminPage = () => {
   const validationSchema = Yup.object().shape({
     title: Yup.string()
       .required('Title is required'),
-    incident_time: Yup.date().required('Incident time is required')
+    incident_time: Yup.date()
+      .transform((value, originalValue) => (originalValue === '' ? undefined : value))
+      .typeError('Incident time is required')
+      .required('Incident time is required')
       .default(function () {
         return new Date();
       }),
@@ -40,15 +43,28 @@ const IncidentAdminPage = () => {
   });
 
   // functions to build form returned by useForm() hook
-  const { register, handleSubmit, reset, setValue, errors, formState } = useForm({
+  const { register, handleSubmit, reset, setValue, formState } = useForm({
     resolver: yupResolver(validationSchema)
   });
+  const { errors } = formState;
 
   function onSubmit(incident) {
-    incident.id = currIncidentId;
-    incident.created_by = user.email;
-    incidentsService.upsertIncident(incident).then((incident_id) => {
-      Swal.fire("The incident has been saved successfully!")
+    // Normalize incident_time to YYYY-MM-DD so timezone offsets never shift
+    // the date when serialized as JSON, matching IncidentEdit / ReportForm.
+    const formattedTime = incident.incident_time instanceof Date
+      ? moment.utc(incident.incident_time).format('YYYY-MM-DD')
+      : incident.incident_time;
+    const payload = {
+      ...incident,
+      incident_time: formattedTime,
+      type: "news",
+      created_by: user.email,
+    };
+    if (currIncidentId) {
+      payload.id = currIncidentId;
+    }
+    return incidentsService.upsertIncident(payload).then((incident_id) => {
+      Swal.fire("The incident has been saved successfully!");
       setValue("title", "");
       setValue("incident_location", "");
       setValue("url", "");
@@ -57,7 +73,17 @@ const IncidentAdminPage = () => {
       setValue("police_tip_line", "");
       setValue("help_the_victim", "");
       setCurrIncidentId(null);
-      reloadIncidents(incident.incident_time);
+      reloadIncidents(formattedTime);
+    }).catch((error) => {
+      console.error("Error saving incident:", error);
+      const apiMsg = error?.response?.data?.error;
+      const httpStatus = error?.response?.status;
+      const message = apiMsg || error?.message || "Failed to save incident.";
+      Swal.fire({
+        icon: "error",
+        title: "Failed to save incident",
+        text: httpStatus ? `${message} (HTTP ${httpStatus})` : message,
+      });
     });
   }
 
@@ -65,7 +91,8 @@ const IncidentAdminPage = () => {
     //load incidents around the date -7 - 1 days
     console.log("reloading incidents around:" + date);
     incidentsService.getIncidents(moment(date).subtract(7, 'days'), moment(date).add(1, 'days'), null, 'en', null, "news", true)
-      .then(incidents => setRecentIncidents(incidents));
+      .then(incidents => setRecentIncidents(incidents))
+      .catch(error => console.error("Error reloading incidents:", error));
   }
   function dateChanged(event) {
     // setData(FAKE_DATA.incidents);
@@ -107,6 +134,14 @@ const IncidentAdminPage = () => {
           Swal.fire("Incident has been delete successfully!")
           setCurrIncidentId(null);
           reloadIncidents(selectedDate);
+        }).catch((error) => {
+          console.error("Error deleting incident:", error);
+          const message = error?.response?.data?.error || error?.message || "Failed to delete incident.";
+          Swal.fire({
+            icon: "error",
+            title: "Failed to delete incident",
+            text: message,
+          });
         })
       }
     })
@@ -142,8 +177,7 @@ const IncidentAdminPage = () => {
         <div className="row">
           <div className="mb-3 col-2">
             <label>Incident Time</label>
-            <input {...register("incident_time")} type="date"  className={`form-control ${errors?.incident_time ? 'is-invalid' : ''}`}
-              onChange={dateChanged} />
+            <input {...register("incident_time", { onChange: dateChanged })} type="date" className={`form-control ${errors?.incident_time ? 'is-invalid' : ''}`} />
             <div className="invalid-feedback">{errors?.incident_time?.message}</div>
           </div>
           <div className="mb-3 col-2">
