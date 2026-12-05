@@ -1,8 +1,11 @@
+import { Suspense, lazy } from "react";
 import ReactGA from "react-ga4";
 import { BrowserRouter, Route, Routes } from "react-router-dom";
 import "./assets/scss/style.scss";
 import HomePage from "./views/Home";
-import IncidentListPage from "./views/IncidentAdminList";
+import Spinner from "./views/components/spinner/Fallback-spinner";
+
+const IncidentListPage = lazy(() => import("./views/IncidentAdminList"));
 
 ReactGA.initialize("UA-241702877-1");
 ReactGA.send("pageview");
@@ -10,13 +13,15 @@ ReactGA.send("pageview");
 export default function App() {
   return (
     <BrowserRouter>
-      <Routes>
-        <Route path="/" element={<HomePage />} />
-        <Route path="/home" element={<HomePage />} />
-        <Route path="/admin" element={<IncidentListPage />} />
-        <Route path="/admin/selfreport" element={<IncidentListPage />} />
-        <Route path="/admin/news" element={<IncidentListPage />} />
-      </Routes>
+      <Suspense fallback={<Spinner />}>
+        <Routes>
+          <Route path="/" element={<HomePage />} />
+          <Route path="/home" element={<HomePage />} />
+          <Route path="/admin" element={<IncidentListPage />} />
+          <Route path="/admin/selfreport" element={<IncidentListPage />} />
+          <Route path="/admin/news" element={<IncidentListPage />} />
+        </Routes>
+      </Suspense>
     </BrowserRouter>
   )
 }
