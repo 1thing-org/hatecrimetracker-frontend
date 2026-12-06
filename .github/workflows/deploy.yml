@@ -43,7 +43,7 @@ jobs:
         run: yarn install
 
       - name: Run unit tests
-        run: CI=true yarn test --watchAll=false src/views/IncidentAdmin.test.js src/utility/auth/jwt/jwtService.test.js
+        run: CI=true yarn test --watchAll=false --testPathIgnorePatterns=src/App.test.js
 
       - name: Verify GCP credentials are configured
         if: env.HAS_WIF != 'true' && env.HAS_SA_KEY != 'true'
