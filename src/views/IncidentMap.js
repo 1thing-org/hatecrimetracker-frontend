@@ -91,10 +91,11 @@ const IncidentMap = (props) => {
                 id: 'US-' + state,
                 value: value,
                 fillColor: getMapColor(value),
-                // Selection styling
-                strokeColor: isSelected ? '#FCEB4F' : '#D1CFD7',
+                // Selection styling (cyan matches the active filter accent and contrasts with yellow/gray/black fills)
+                strokeColor: isSelected ? '#34C3FF' : '#D1CFD7',
                 strokeWidth: isSelected ? 4 : 1,
                 strokeOpacity: 1,
+                zIndex: isSelected ? 10 : 0,
                 tooltipText:
                     "<div className='maptooltip'><span className='state'>" + name + "</span><br/>" +
                     (count ?
@@ -318,6 +319,7 @@ const IncidentMap = (props) => {
         polygonTemplate.propertyFields.stroke = "strokeColor";
         polygonTemplate.propertyFields.strokeWidth = "strokeWidth";
         polygonTemplate.propertyFields.strokeOpacity = "strokeOpacity";
+        polygonTemplate.propertyFields.zIndex = "zIndex";
         polygonTemplate.clickable = true
         let hs = polygonTemplate.states.create('hover')
         hs.properties.fillOpacity = 0.5
