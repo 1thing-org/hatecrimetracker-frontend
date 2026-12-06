@@ -17,6 +17,13 @@ describe('JwtService.isPublicReadRequest', () => {
         url: 'https://api.hatecrimetracker.1thing.org/stats?start=2025-01-01&end=2026-01-01&type=both',
       })
     ).toBe(true);
+
+    expect(
+      jwt.isPublicReadRequest({
+        method: 'GET',
+        url: 'https://api.hatecrimetracker.1thing.org/incidents/abc123?lang=en',
+      })
+    ).toBe(true);
   });
 
   test('keeps Authorization on admin, skip_cache, and mutating requests', () => {

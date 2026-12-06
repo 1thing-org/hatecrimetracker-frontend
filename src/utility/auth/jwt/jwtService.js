@@ -81,6 +81,9 @@ export default class JwtService {
     try {
       const parsed = new URL(rawUrl, window.location.origin)
       const path = parsed.pathname
+      if (/^\/incidents\/[^/]+$/.test(path)) {
+        return true
+      }
       if (path !== '/incidents' && path !== '/stats') {
         return false
       }

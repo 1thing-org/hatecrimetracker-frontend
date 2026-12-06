@@ -25,6 +25,16 @@ export function getIncidents( startDate, endDate, state = null, lang = 'en', sel
     });
 }
 
+export function getIncidentById(id, lang = 'en', signal = undefined) {
+    const incidentAPIUrl =
+        config.api_endpoint +
+        "/incidents/" + encodeURIComponent(id) +
+        "?lang=" + encodeURIComponent(lang || 'en');
+    return axios.get(incidentAPIUrl, signal ? { signal } : undefined).then((response) => {
+        return response && response.data;
+    });
+}
+
 export function getStats( startDate, endDate, state = null, self_report_status=null, type="news", signal = undefined) {
     const statsAPIUrl =
         config.api_endpoint +

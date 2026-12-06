@@ -1,0 +1,256 @@
+/* Shared styles for both the /home incident modal and the standalone /incidents/:id page */
+
+.incident-detail-page {
+  min-height: 100vh;
+  background-color: #131419;
+  color: #ffffff;
+  display: flex;
+  flex-direction: column;
+}
+
+.incident-detail-main {
+  flex: 1;
+  width: 100%;
+  max-width: 780px;
+  margin: 0 auto;
+  padding: 28px 20px 64px;
+}
+
+.incident-detail-nav {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 20px;
+}
+
+.incident-detail-back {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: rgba(255, 255, 255, 0.85);
+  text-decoration: none;
+  font-size: 14px;
+  font-weight: 500;
+  padding: 6px 12px;
+  border-radius: 6px;
+  background: rgba(255, 255, 255, 0.06);
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.incident-detail-back:hover {
+  color: #fef753;
+  background: rgba(255, 255, 255, 0.12);
+}
+
+.incident-detail-state-link {
+  color: #52a5d7;
+  text-decoration: none;
+  font-size: 13px;
+}
+
+.incident-detail-state-link:hover {
+  color: #7cc0e8;
+  text-decoration: underline;
+}
+
+.incident-detail-card {
+  background-color: #292d33;
+  border-radius: 8px;
+  padding: 36px 40px;
+  box-shadow: 0 8px 28px rgba(0, 0, 0, 0.35);
+}
+
+.incident-detail-status {
+  text-align: center;
+  padding: 48px 24px;
+  background-color: #292d33;
+  border-radius: 8px;
+}
+
+.incident-detail-status h3 {
+  color: #fef753;
+  font-size: 20px;
+  margin-bottom: 10px;
+}
+
+.incident-detail-status p {
+  color: rgba(255, 255, 255, 0.78);
+  font-size: 14px;
+  margin-bottom: 20px;
+}
+
+/* Shared IncidentDetailContent (rendered inside both modal and standalone page) */
+
+.incident-detail-content {
+  color: #ffffff;
+}
+
+.incident-detail-topbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 14px;
+  padding-right: 28px; /* keep clear of modal close icon */
+}
+
+.incident-detail-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  font-weight: 600;
+  padding: 4px 10px;
+  border-radius: 999px;
+  color: #ffffff;
+}
+
+.incident-detail-badge.news-report {
+  background-color: #002fbd;
+}
+
+.incident-detail-badge.user-report {
+  background-color: #e7734e;
+}
+
+.incident-detail-copy-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: rgba(255, 255, 255, 0.08);
+  color: rgba(255, 255, 255, 0.9);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  border-radius: 6px;
+  padding: 4px 10px;
+  font-size: 12px;
+  cursor: pointer;
+  transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+}
+
+.incident-detail-copy-btn:hover {
+  background: rgba(255, 255, 255, 0.16);
+  border-color: #fef753;
+  color: #fef753;
+}
+
+.incident-detail-content .incident-title {
+  font-family: Helvetica, Arial, sans-serif;
+  font-weight: bold;
+  font-size: 18px;
+  line-height: 1.35;
+  color: #fef753;
+  margin: 0 0 6px 0;
+}
+
+.incident-detail-content .location-time {
+  font-family: Helvetica, Arial, sans-serif;
+  font-size: 13px;
+  line-height: 18px;
+  margin: 0 0 18px 0;
+  color: rgba(255, 255, 255, 0.72);
+}
+
+.incident-detail-content .description {
+  font-family: Helvetica, Arial, sans-serif;
+  font-size: 14px;
+  line-height: 1.65;
+  color: #ffffff;
+  white-space: pre-line;
+  margin: 0 0 20px 0;
+}
+
+.incident-detail-attachments {
+  margin-bottom: 20px;
+}
+
+.incident-detail-thumb {
+  aspect-ratio: 1 / 1;
+  width: 100%;
+  object-fit: cover;
+  cursor: pointer;
+  border-radius: 4px;
+  background: #000;
+  display: block;
+}
+
+.incident-detail-source-row {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 4px;
+}
+
+.incident-detail-content .link-text {
+  font-family: Helvetica, Arial, sans-serif;
+  font-style: italic;
+  font-size: 13px;
+  text-decoration: underline;
+  color: #52a5d7;
+}
+
+.incident-detail-content .link-text:hover {
+  color: #7cc0e8;
+  font-weight: bold;
+}
+
+.incident-detail-content .open-in-new {
+  height: 13px;
+  margin-left: 2px;
+}
+
+.incident-detail-content .support .title-with-line {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  margin-top: 28px;
+  margin-bottom: 12px;
+}
+
+.incident-detail-content .support .title {
+  font-family: Helvetica, Arial, sans-serif;
+  font-weight: bold;
+  font-size: 14px;
+  color: #ffffff;
+  margin-right: 10px;
+  flex-grow: 0;
+}
+
+.incident-detail-content .support .divider {
+  flex-grow: 1;
+  height: 1px;
+  background-color: rgba(255, 255, 255, 0.4);
+}
+
+.incident-detail-content .support .support-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  margin: 8px 0;
+}
+
+.incident-detail-content .support .icon {
+  height: 18px;
+  width: 18px;
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
+.incident-detail-content .support .support-text {
+  font-size: 13px;
+  line-height: 1.5;
+  color: #ffffff;
+  margin: 0;
+}
+
+@media (max-width: 600px) {
+  .incident-detail-card {
+    padding: 24px 20px;
+  }
+
+  .incident-detail-content .incident-title {
+    font-size: 16px;
+  }
+}
