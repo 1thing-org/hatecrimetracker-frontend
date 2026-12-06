@@ -32,7 +32,8 @@ export function getStats( startDate, endDate, state = null, self_report_status=n
         "&end=" + moment(endDate).format("YYYY-MM-DD") +
         (self_report_status? "&self_report_status=" + self_report_status:"") +
         "&type=" + type +
-        (state ? "&state=" + state : "");
+        (state ? "&state=" + state : "") +
+        "&compact=true";
     return axios.get(statsAPIUrl, signal ? { signal } : undefined).then((response) => {
         return response.data;
     });
