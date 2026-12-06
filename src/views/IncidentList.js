@@ -9,15 +9,20 @@ import { FaUser, FaNewspaper } from 'react-icons/fa';
 import donationIcon from '../assets/images/icons/donation.svg';
 import policeTipLineIcon from '../assets/images/icons/police-line.svg';
 import helpTheVictimIcon from '../assets/images/icons/victim-support.svg';
-import openInNewTab from '../assets/images/icons/launch_black_24dp.svg';
 import closeIcon from '../assets/images/icons/close_black_24dp.svg';
+import IncidentDetailContent, {
+    getIncidentTitle,
+    getIncidentAbstract,
+    isUserReportIncident,
+    isVideoUrl,
+} from './IncidentDetailContent';
 
 const INCR_COUNT = 10;
-const VIDEO_EXT_RE = /\.(mp4|mov|m4v|avi|wmv|mkv|webm|3gp)(?:\?|$)/i;
-const isVideoUrl = (url) => VIDEO_EXT_RE.test(url || "");
 
 const IncidentList = (props) => {
-    Modal.setAppElement('#root');
+    if (typeof document !== 'undefined' && document.getElementById('root')) {
+        Modal.setAppElement('#root');
+    }
     const [modalIsOpen, setModalIsOpen] = useState(false);
     const [modalData, setModalData] = useState(null);
     // Gallery modal — fired by clicking an attachment thumbnail. Shows all
@@ -92,22 +97,8 @@ const IncidentList = (props) => {
     useEffect(() => {
         setVisibleLimit(INCR_COUNT);
     }, [props.data])
-    const getTitle = (incident) => {
-        if (incident?.title_translate) {
-            for (const [, value] of Object.entries(incident.title_translate)) {
-                return value;
-            }
-        }
-        return incident?.title;
-    }
-    const getAbstract = (incident) => {
-        if (incident?.abstract_translate) {
-            for (const [, value] of Object.entries(incident.abstract_translate)) {
-                return value;
-            }
-        }
-        return incident?.abstract;
-    }
+    const getTitle = getIncidentTitle;
+    const getAbstract = getIncidentAbstract;
     const maybeGetHelpIcons = (incident) => {
         // Skip the wrapper span entirely when there are no help links so an
         // empty inline element doesn't reserve space above the meta line —
@@ -122,37 +113,6 @@ const IncidentList = (props) => {
                 {incident?.police_tip_line ? (<img className='icon' src={policeTipLineIcon} alt='police tip line' />) : null}
                 {incident?.help_the_victim ? (<img className='icon' src={helpTheVictimIcon} alt='help the victim' />) : null}
             </span>
-        )
-    }
-    const isHelpDivAvail = (incident) => {
-        if (incident?.donation_link || incident?.police_tip_line || incident?.help_the_victim) return true;
-        else return false;
-    }
-    const maybeGetHelpDiv = (incident) => {
-        return (
-            <div>
-                {incident?.donation_link ? (
-                    <div className='row'>
-                        <img className='icon col' src={donationIcon} alt='donation link' />
-                        <div className='col'>
-                            <a className='donation-link link-text' href={incident?.donation_link} target='_blank'>{t('make_a_donation')}</a>
-                            <img className='open-in-new' src={openInNewTab} alt='open in new tab' />
-                        </div>
-                    </div>
-                ) : null}
-                {incident?.police_tip_line ? (
-                    <div className='row'>
-                        <img className='icon col' src={policeTipLineIcon} alt='police tip line' />
-                        <p className='description col'><b>{t('police_tip_line')}</b>: {incident?.police_tip_line}</p>
-                    </div>
-                ) : null}
-                {incident?.help_the_victim ? (
-                    <div className='row'>
-                        <img className='icon col' src={helpTheVictimIcon} alt='help the victim' />
-                        <p className='description col'><b>{t('other_ways_to_help')}</b>: {incident?.help_the_victim}</p>
-                    </div>
-                ) : null}
-            </div>
         )
     }
     let visibleCount = 0;
@@ -191,17 +151,7 @@ const IncidentList = (props) => {
                         if (normalizedSearch === "" && visibleCount >= visibleLimit) return null;
                         visibleCount++;
 
-                        const normalizedType = String(d.type || '').toLowerCase();
-                        const isUserReport =
-                            normalizedType === 'self_report' ||
-                            (!d.type && !d.url && (
-                                (Array.isArray(d.attachments) && d.attachments.length > 0) ||
-                                !!d.contact_name ||
-                                !!d.contact_email ||
-                                !!d.contact_phone_number ||
-                                d.self_report_status === 'approved' ||
-                                d.self_report_status === 'new'
-                            ));
+                        const isUserReport = isUserReportIncident(d);
 
                         return (
                             <div className={`incident-card${isUserReport ? ' is-user-report' : ''}`} key={idx}>
@@ -291,24 +241,7 @@ const IncidentList = (props) => {
                 className="details-modal"
             >
                 <img className='close-modal-button' src={closeIcon} alt='close the modal' onClick={closeModal} />
-                <p className='incident-title'>{getTitle(modalData)}</p>
-                <p className='location-time'>
-                    {stateFullName(modalData?.incident_location)} | {moment(modalData?.incident_time).format('MM/DD/YYYY')}
-                </p>
-                <br></br>
-                <p className='description'>{getAbstract(modalData)}</p>
-                <br></br>
-                <a className='link-text' href={modalData?.url} target='_blank'>{t('link_to_news_source')}</a>
-                <img className='open-in-new' src={openInNewTab} alt='open in new tab' />
-                {isHelpDivAvail(modalData) ? (
-                    <div className='support'>
-                        <div className='title-with-line'>
-                            <div className='title'>{t('how_to_help')}</div>
-                            <div className='divider'></div>
-                        </div>
-                        {maybeGetHelpDiv(modalData)}
-                    </div>
-                ) : null}
+                <IncidentDetailContent incident={modalData} onOpenGallery={openGallery} />
             </Modal>
 
             {/* Attachment gallery: opened by clicking any attachment thumbnail.
