@@ -3,7 +3,7 @@
     "apps": [],
     "details": [
       {
-        "appID": "REPLACE_WITH_APPLE_TEAM_ID.org.onething.hatecrimetracker",
+        "appID": "XQ76HD977U.org.onething.hatecrimetracker",
         "paths": ["/incidents/*"]
       }
     ]
