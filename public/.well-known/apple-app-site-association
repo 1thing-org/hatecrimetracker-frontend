@@ -1,0 +1,11 @@
+{
+  "applinks": {
+    "apps": [],
+    "details": [
+      {
+        "appID": "REPLACE_WITH_APPLE_TEAM_ID.org.onething.hatecrimetracker",
+        "paths": ["/incidents/*"]
+      }
+    ]
+  }
+}

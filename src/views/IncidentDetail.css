@@ -254,3 +254,131 @@
     font-size: 16px;
   }
 }
+
+/* Per-card share row inside IncidentList */
+.incident-meta-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.incident-meta-row .location-time {
+  margin-bottom: 0;
+}
+
+.incident-card-actions {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.incident-card-share-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 12px;
+  font-weight: 500;
+  color: rgba(255, 255, 255, 0.8);
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  border-radius: 5px;
+  padding: 2px 8px;
+  cursor: pointer;
+  transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+}
+
+.incident-card-share-btn:hover {
+  background: rgba(255, 255, 255, 0.14);
+  border-color: rgba(254, 247, 83, 0.65);
+  color: #fef753;
+}
+
+.incident-card-share-btn.is-copied {
+  border-color: rgba(82, 196, 26, 0.65);
+  color: #8ce99a;
+}
+
+.incident-card-open-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: rgba(255, 255, 255, 0.65);
+  padding: 4px 6px;
+  border-radius: 5px;
+  font-size: 11px;
+  text-decoration: none;
+  transition: color 0.15s ease, background-color 0.15s ease;
+}
+
+.incident-card-open-link:hover {
+  color: #fef753;
+  background: rgba(255, 255, 255, 0.08);
+}
+
+/* Share menu beside Copy link in IncidentDetailContent */
+.incident-detail-actions {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.incident-share-wrapper {
+  position: relative;
+}
+
+.incident-detail-share-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  font-weight: 500;
+  color: #ffffff;
+  background: rgba(254, 247, 83, 0.12);
+  border: 1px solid rgba(254, 247, 83, 0.45);
+  border-radius: 6px;
+  padding: 4px 10px;
+  cursor: pointer;
+  transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+}
+
+.incident-detail-share-btn:hover {
+  background: rgba(254, 247, 83, 0.22);
+  border-color: #fef753;
+  color: #fef753;
+}
+
+.incident-share-menu {
+  position: absolute;
+  right: 0;
+  top: calc(100% + 6px);
+  min-width: 180px;
+  background: #1c1f24;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  border-radius: 8px;
+  padding: 6px;
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.5);
+  z-index: 30;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.incident-share-menu-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 10px;
+  border-radius: 6px;
+  color: rgba(255, 255, 255, 0.92);
+  font-size: 13px;
+  text-decoration: none;
+  transition: background-color 0.12s ease, color 0.12s ease;
+}
+
+.incident-share-menu-item:hover {
+  background: rgba(255, 255, 255, 0.1);
+  color: #fef753;
+  text-decoration: none;
+}

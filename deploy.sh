@@ -42,6 +42,13 @@ for f in build/*; do
   gsutil -h "$NO_CACHE" cp -z html,js,css,json,svg,xml,txt,ico -R "$f" "$BUCKET/"
 done
 
+# 2b. Upload .well-known (Universal Links / App Links) explicitly since `build/*`
+# skips dot-directories, and set Content-Type: application/json (required by iOS
+# for extensionless apple-app-site-association).
+if [ -d build/.well-known ]; then
+  gsutil -h "$NO_CACHE" -h "Content-Type:application/json" cp -R build/.well-known "$BUCKET/"
+fi
+
 # 3. index.html last (gzipped + no-cache).
 gsutil -h "$NO_CACHE" cp -z html build/index.html "$BUCKET/index.html"
 
