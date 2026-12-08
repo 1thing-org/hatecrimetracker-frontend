@@ -1,12 +1,11 @@
 import Modal from 'react-modal';
 import moment from 'moment'
 import { useState, useEffect } from 'react'
-import { Link } from 'react-router-dom';
 import { stateFullName } from '../utility/Utils.js'
 import { Button, Card, CardBody, Row, Col, CardImg } from 'reactstrap'
 import { useTranslation } from 'react-i18next';
 import { Input } from 'rsuite';
-import { FaUser, FaNewspaper, FaShareAlt, FaCheck, FaExternalLinkAlt } from 'react-icons/fa';
+import { FaUser, FaNewspaper, FaShareAlt, FaCheck } from 'react-icons/fa';
 import donationIcon from '../assets/images/icons/donation.svg';
 import policeTipLineIcon from '../assets/images/icons/police-line.svg';
 import helpTheVictimIcon from '../assets/images/icons/victim-support.svg';
@@ -205,31 +204,21 @@ const IncidentList = (props) => {
                                                 {stateFullName(d.incident_location)} | {moment(d.incident_time).format('MM/DD/YYYY')}
                                             </p>
                                             {d.id && (
-                                                <div className='incident-card-actions'>
-                                                    <button
-                                                        type='button'
-                                                        className={`incident-card-share-btn${copiedId === d.id ? ' is-copied' : ''}`}
-                                                        onClick={(e) => {
-                                                            e.stopPropagation();
-                                                            handleCardShare(d);
-                                                        }}
-                                                        aria-label={`Share incident ${d.id}`}
-                                                        title="Share link"
-                                                    >
-                                                        {copiedId === d.id
-                                                            ? <FaCheck aria-hidden="true" />
-                                                            : <FaShareAlt aria-hidden="true" />}
-                                                        <span>{copiedId === d.id ? 'Copied!' : 'Share'}</span>
-                                                    </button>
-                                                    <Link
-                                                        to={`/incidents/${encodeURIComponent(d.id)}`}
-                                                        className='incident-card-open-link'
-                                                        title="Open incident page"
-                                                        aria-label={`Open incident ${d.id}`}
-                                                    >
-                                                        <FaExternalLinkAlt aria-hidden="true" />
-                                                    </Link>
-                                                </div>
+                                                <button
+                                                    type='button'
+                                                    className={`incident-card-share-btn${copiedId === d.id ? ' is-copied' : ''}`}
+                                                    onClick={(e) => {
+                                                        e.stopPropagation();
+                                                        handleCardShare(d);
+                                                    }}
+                                                    aria-label={`Share incident ${d.id}`}
+                                                    title="Share link"
+                                                >
+                                                    {copiedId === d.id
+                                                        ? <FaCheck aria-hidden="true" />
+                                                        : <FaShareAlt aria-hidden="true" />}
+                                                    <span>{copiedId === d.id ? 'Copied!' : 'Share'}</span>
+                                                </button>
                                             )}
                                         </div>
                                         <p className='description'>{getAbstract(d)}</p>

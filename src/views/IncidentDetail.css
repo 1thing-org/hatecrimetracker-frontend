@@ -268,12 +268,6 @@
   margin-bottom: 0;
 }
 
-.incident-card-actions {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-}
-
 .incident-card-share-btn {
   display: inline-flex;
   align-items: center;
@@ -298,23 +292,6 @@
 .incident-card-share-btn.is-copied {
   border-color: rgba(82, 196, 26, 0.65);
   color: #8ce99a;
-}
-
-.incident-card-open-link {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  color: rgba(255, 255, 255, 0.65);
-  padding: 4px 6px;
-  border-radius: 5px;
-  font-size: 11px;
-  text-decoration: none;
-  transition: color 0.15s ease, background-color 0.15s ease;
-}
-
-.incident-card-open-link:hover {
-  color: #fef753;
-  background: rgba(255, 255, 255, 0.08);
 }
 
 /* Share menu beside Copy link in IncidentDetailContent */
