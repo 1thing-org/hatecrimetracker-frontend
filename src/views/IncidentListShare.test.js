@@ -55,8 +55,8 @@ describe("Per-incident share links and controls", () => {
       expect(navigator.clipboard.writeText).toHaveBeenCalledWith(
         `${window.location.origin}/incidents/sr-202`
       );
+      expect(userShareBtn).toHaveTextContent("Copied!");
     });
-    expect(userShareBtn).toHaveTextContent("Copied!");
   });
 
   test("IncidentDetailContent Share menu links to backend /share/<id> OG preview URL", () => {
