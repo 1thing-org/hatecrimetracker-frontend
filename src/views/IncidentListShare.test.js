@@ -85,4 +85,41 @@ describe("Per-incident share links and controls", () => {
     expect(fbLink.getAttribute("href")).toContain(encodeURIComponent("/share/news-77"));
     expect(liLink.getAttribute("href")).toContain(encodeURIComponent("/share/news-77"));
   });
+
+  test("renders clickable donation link, police tip line, and other help info directly in IncidentList", () => {
+    const items = [
+      {
+        id: "news-help-1",
+        type: "news",
+        title: "Help Needed Incident",
+        abstract: "Incident details",
+        incident_location: "CA",
+        incident_time: "2026-12-04T00:00:00Z",
+        donation_link: "https://example.com/donate/1",
+        police_tip_line: "(415) 555-0192",
+        help_the_victim: "Call local community center",
+      },
+      {
+        id: "news-na-tip",
+        type: "news",
+        title: "No Police Tip Incident",
+        abstract: "Other details",
+        incident_location: "NY",
+        incident_time: "2026-12-03T00:00:00Z",
+        police_tip_line: "NA",
+      },
+    ];
+
+    render(
+      <MemoryRouter>
+        <IncidentList data={items} showSelfReport={true} />
+      </MemoryRouter>
+    );
+
+    const donateLink = screen.getByRole("link", { name: /make_a_donation/i });
+    expect(donateLink).toHaveAttribute("href", "https://example.com/donate/1");
+    expect(screen.getByText(/\(415\) 555-0192/)).toBeInTheDocument();
+    expect(screen.getByText(/Call local community center/)).toBeInTheDocument();
+    expect(screen.queryByText(/^NA$/)).not.toBeInTheDocument();
+  });
 });

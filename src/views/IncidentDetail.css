@@ -359,3 +359,55 @@
   color: #fef753;
   text-decoration: none;
 }
+
+/* Inline How to Help links/info rendered inside IncidentList cards */
+.incident-card-help {
+  margin-top: 10px;
+  padding-top: 8px;
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.incident-card-help-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  font-size: 13px;
+  line-height: 1.45;
+}
+
+.incident-card-help-icon {
+  width: 16px;
+  height: 16px;
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
+.incident-card-help-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  color: #52a5d7;
+  text-decoration: underline;
+  font-style: italic;
+}
+
+.incident-card-help-link:hover {
+  color: #7cc0e8;
+}
+
+.incident-card-help-external {
+  width: 14px;
+  height: 14px;
+}
+
+.incident-card-help-text {
+  margin: 0;
+  color: rgba(255, 255, 255, 0.88);
+}
+
+.incident-card-help-text b {
+  color: #fef753;
+}

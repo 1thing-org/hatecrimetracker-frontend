@@ -9,6 +9,7 @@ import { FaUser, FaNewspaper, FaShareAlt, FaCheck } from 'react-icons/fa';
 import donationIcon from '../assets/images/icons/donation.svg';
 import policeTipLineIcon from '../assets/images/icons/police-line.svg';
 import helpTheVictimIcon from '../assets/images/icons/victim-support.svg';
+import openInNewTab from '../assets/images/icons/launch_black_24dp.svg';
 import closeIcon from '../assets/images/icons/close_black_24dp.svg';
 import { shareOrCopyIncident } from '../utility/share';
 import IncidentDetailContent, {
@@ -116,22 +117,48 @@ const IncidentList = (props) => {
     }, [props.data])
     const getTitle = getIncidentTitle;
     const getAbstract = getIncidentAbstract;
-    const maybeGetHelpIcons = (incident) => {
-        // Skip the wrapper span entirely when there are no help links so an
-        // empty inline element doesn't reserve space above the meta line —
-        // especially noticeable on user-reported rows where the title is
-        // hidden and these links are almost never present.
-        if (!incident?.donation_link && !incident?.police_tip_line && !incident?.help_the_victim) {
+    const maybeGetHelpSection = (incident) => {
+        const hasDonation = Boolean(incident?.donation_link);
+        const hasPoliceTip = Boolean(incident?.police_tip_line && incident.police_tip_line !== "NA");
+        const hasHelpVictim = Boolean(incident?.help_the_victim);
+        if (!hasDonation && !hasPoliceTip && !hasHelpVictim) {
             return null;
         }
         return (
-            <span className='help-icons'>
-                {incident?.donation_link ? (<img className='icon' src={donationIcon} alt='donation link' />) : null}
-                {incident?.police_tip_line ? (<img className='icon' src={policeTipLineIcon} alt='police tip line' />) : null}
-                {incident?.help_the_victim ? (<img className='icon' src={helpTheVictimIcon} alt='help the victim' />) : null}
-            </span>
-        )
-    }
+            <div className='incident-card-help'>
+                {hasDonation && (
+                    <div className='incident-card-help-item'>
+                        <img className='incident-card-help-icon' src={donationIcon} alt='donation link' />
+                        <a
+                            className='incident-card-help-link'
+                            href={incident.donation_link}
+                            target='_blank'
+                            rel='noopener noreferrer'
+                        >
+                            {t('make_a_donation')}
+                            <img className='incident-card-help-external' src={openInNewTab} alt='' aria-hidden='true' />
+                        </a>
+                    </div>
+                )}
+                {hasPoliceTip && (
+                    <div className='incident-card-help-item'>
+                        <img className='incident-card-help-icon' src={policeTipLineIcon} alt='police tip line' />
+                        <p className='incident-card-help-text'>
+                            <b>{t('police_tip_line')}</b>: {incident.police_tip_line}
+                        </p>
+                    </div>
+                )}
+                {hasHelpVictim && (
+                    <div className='incident-card-help-item'>
+                        <img className='incident-card-help-icon' src={helpTheVictimIcon} alt='help the victim' />
+                        <p className='incident-card-help-text'>
+                            <b>{t('other_ways_to_help')}</b>: {incident.help_the_victim}
+                        </p>
+                    </div>
+                )}
+            </div>
+        );
+    };
     let visibleCount = 0;
 
     const [searchTerm, setSearchTerm] = useState("")
@@ -186,7 +213,6 @@ const IncidentList = (props) => {
                                                     openModal();
                                                 }}>{getTitle(d)}</a>
                                         )}
-                                        {maybeGetHelpIcons(d)}
                                         <div className='incident-meta-row'>
                                             <p className='location-time'>
                                                 {props.showSelfReport && (
@@ -222,6 +248,7 @@ const IncidentList = (props) => {
                                             )}
                                         </div>
                                         <p className='description'>{getAbstract(d)}</p>
+                                        {maybeGetHelpSection(d)}
                                         {Array.isArray(d.attachments) && d.attachments.length > 0 && (
                                             <Row className="gx-2 gy-2 mt-2">
                                                 {d.attachments.map((url, i) => (
