@@ -5,11 +5,13 @@ import { stateFullName } from '../utility/Utils.js'
 import { Button, Card, CardBody, Row, Col, CardImg } from 'reactstrap'
 import { useTranslation } from 'react-i18next';
 import { Input } from 'rsuite';
-import { FaUser, FaNewspaper } from 'react-icons/fa';
+import { FaUser, FaNewspaper, FaShareAlt, FaCheck } from 'react-icons/fa';
 import donationIcon from '../assets/images/icons/donation.svg';
 import policeTipLineIcon from '../assets/images/icons/police-line.svg';
 import helpTheVictimIcon from '../assets/images/icons/victim-support.svg';
+import openInNewTab from '../assets/images/icons/launch_black_24dp.svg';
 import closeIcon from '../assets/images/icons/close_black_24dp.svg';
+import { shareOrCopyIncident } from '../utility/share';
 import IncidentDetailContent, {
     getIncidentTitle,
     getIncidentAbstract,
@@ -25,6 +27,22 @@ const IncidentList = (props) => {
     }
     const [modalIsOpen, setModalIsOpen] = useState(false);
     const [modalData, setModalData] = useState(null);
+    const [copiedId, setCopiedId] = useState(null);
+
+    const handleCardShare = async (incident) => {
+        if (!incident?.id) return;
+        try {
+            const outcome = await shareOrCopyIncident(incident.id, getTitle(incident));
+            if (outcome === 'copied') {
+                setCopiedId(incident.id);
+                setTimeout(() => {
+                    setCopiedId((prev) => (prev === incident.id ? null : prev));
+                }, 2000);
+            }
+        } catch (err) {
+            console.error('Failed to share incident:', err);
+        }
+    };
     // Gallery modal — fired by clicking an attachment thumbnail. Shows all
     // images / videos of the row as a navigable carousel.
     const [galleryOpen, setGalleryOpen] = useState(false);
@@ -99,22 +117,48 @@ const IncidentList = (props) => {
     }, [props.data])
     const getTitle = getIncidentTitle;
     const getAbstract = getIncidentAbstract;
-    const maybeGetHelpIcons = (incident) => {
-        // Skip the wrapper span entirely when there are no help links so an
-        // empty inline element doesn't reserve space above the meta line —
-        // especially noticeable on user-reported rows where the title is
-        // hidden and these links are almost never present.
-        if (!incident?.donation_link && !incident?.police_tip_line && !incident?.help_the_victim) {
+    const maybeGetHelpSection = (incident) => {
+        const hasDonation = Boolean(incident?.donation_link);
+        const hasPoliceTip = Boolean(incident?.police_tip_line && incident.police_tip_line !== "NA");
+        const hasHelpVictim = Boolean(incident?.help_the_victim);
+        if (!hasDonation && !hasPoliceTip && !hasHelpVictim) {
             return null;
         }
         return (
-            <span className='help-icons'>
-                {incident?.donation_link ? (<img className='icon' src={donationIcon} alt='donation link' />) : null}
-                {incident?.police_tip_line ? (<img className='icon' src={policeTipLineIcon} alt='police tip line' />) : null}
-                {incident?.help_the_victim ? (<img className='icon' src={helpTheVictimIcon} alt='help the victim' />) : null}
-            </span>
-        )
-    }
+            <div className='incident-card-help'>
+                {hasDonation && (
+                    <div className='incident-card-help-item'>
+                        <img className='incident-card-help-icon' src={donationIcon} alt='donation link' />
+                        <a
+                            className='incident-card-help-link'
+                            href={incident.donation_link}
+                            target='_blank'
+                            rel='noopener noreferrer'
+                        >
+                            {t('make_a_donation')}
+                            <img className='incident-card-help-external' src={openInNewTab} alt='' aria-hidden='true' />
+                        </a>
+                    </div>
+                )}
+                {hasPoliceTip && (
+                    <div className='incident-card-help-item'>
+                        <img className='incident-card-help-icon' src={policeTipLineIcon} alt='police tip line' />
+                        <p className='incident-card-help-text'>
+                            <b>{t('police_tip_line')}</b>: {incident.police_tip_line}
+                        </p>
+                    </div>
+                )}
+                {hasHelpVictim && (
+                    <div className='incident-card-help-item'>
+                        <img className='incident-card-help-icon' src={helpTheVictimIcon} alt='help the victim' />
+                        <p className='incident-card-help-text'>
+                            <b>{t('other_ways_to_help')}</b>: {incident.help_the_victim}
+                        </p>
+                    </div>
+                )}
+            </div>
+        );
+    };
     let visibleCount = 0;
 
     const [searchTerm, setSearchTerm] = useState("")
@@ -169,23 +213,42 @@ const IncidentList = (props) => {
                                                     openModal();
                                                 }}>{getTitle(d)}</a>
                                         )}
-                                        {maybeGetHelpIcons(d)}
-                                        <p className='location-time'>
-                                            {props.showSelfReport && (
-                                                <span
-                                                    className={`source-icon ${isUserReport ? 'user-report' : 'news-report'}`}
-                                                    data-tooltip={isUserReport ? t('user_reported') : t('media_reported')}
-                                                    aria-label={isUserReport ? t('user_reported') : t('media_reported')}
-                                                    role="img"
+                                        <div className='incident-meta-row'>
+                                            <p className='location-time'>
+                                                {props.showSelfReport && (
+                                                    <span
+                                                        className={`source-icon ${isUserReport ? 'user-report' : 'news-report'}`}
+                                                        data-tooltip={isUserReport ? t('user_reported') : t('media_reported')}
+                                                        aria-label={isUserReport ? t('user_reported') : t('media_reported')}
+                                                        role="img"
+                                                    >
+                                                        {isUserReport
+                                                            ? <FaUser aria-hidden="true" />
+                                                            : <FaNewspaper aria-hidden="true" />}
+                                                    </span>
+                                                )}
+                                                {stateFullName(d.incident_location)} | {moment(d.incident_time).format('MM/DD/YYYY')}
+                                            </p>
+                                            {d.id && (
+                                                <button
+                                                    type='button'
+                                                    className={`incident-card-share-btn${copiedId === d.id ? ' is-copied' : ''}`}
+                                                    onClick={(e) => {
+                                                        e.stopPropagation();
+                                                        handleCardShare(d);
+                                                    }}
+                                                    aria-label={`Share incident ${d.id}`}
+                                                    title="Share link"
                                                 >
-                                                    {isUserReport
-                                                        ? <FaUser aria-hidden="true" />
-                                                        : <FaNewspaper aria-hidden="true" />}
-                                                </span>
+                                                    {copiedId === d.id
+                                                        ? <FaCheck aria-hidden="true" />
+                                                        : <FaShareAlt aria-hidden="true" />}
+                                                    <span>{copiedId === d.id ? 'Copied!' : 'Share'}</span>
+                                                </button>
                                             )}
-                                            {stateFullName(d.incident_location)} | {moment(d.incident_time).format('MM/DD/YYYY')}
-                                        </p>
+                                        </div>
                                         <p className='description'>{getAbstract(d)}</p>
+                                        {maybeGetHelpSection(d)}
                                         {Array.isArray(d.attachments) && d.attachments.length > 0 && (
                                             <Row className="gx-2 gy-2 mt-2">
                                                 {d.attachments.map((url, i) => (

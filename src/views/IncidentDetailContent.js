@@ -1,10 +1,24 @@
-import React, { useEffect, useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import Modal from "react-modal";
 import moment from "moment";
 import { Row, Col, CardImg } from "reactstrap";
 import { useTranslation } from "react-i18next";
-import { FaUser, FaNewspaper, FaLink, FaCheck } from "react-icons/fa";
+import {
+  FaUser,
+  FaNewspaper,
+  FaLink,
+  FaCheck,
+  FaShareAlt,
+  FaTwitter,
+  FaFacebookF,
+  FaLinkedinIn,
+} from "react-icons/fa";
 import { stateFullName } from "../utility/Utils";
+import {
+  copyTextToClipboard,
+  getIncidentPermalink,
+  getIncidentSharePreviewUrl,
+} from "../utility/share";
 import donationIcon from "../assets/images/icons/donation.svg";
 import policeTipLineIcon from "../assets/images/icons/police-line.svg";
 import helpTheVictimIcon from "../assets/images/icons/victim-support.svg";
@@ -56,6 +70,8 @@ export const getIncidentAbstract = (incident) => {
 const IncidentDetailContent = ({ incident, onOpenGallery }) => {
   const { t } = useTranslation();
   const [copied, setCopied] = useState(false);
+  const [shareMenuOpen, setShareMenuOpen] = useState(false);
+  const shareMenuRef = useRef(null);
 
   // Built-in lightbox fallback used on the standalone /incidents/:id page
   // (when parent doesn't supply onOpenGallery).
@@ -66,7 +82,26 @@ const IncidentDetailContent = ({ incident, onOpenGallery }) => {
 
   useEffect(() => {
     setCopied(false);
+    setShareMenuOpen(false);
   }, [incident?.id]);
+
+  useEffect(() => {
+    if (!shareMenuOpen) return;
+    const handleOutside = (e) => {
+      if (shareMenuRef.current && !shareMenuRef.current.contains(e.target)) {
+        setShareMenuOpen(false);
+      }
+    };
+    const handleEsc = (e) => {
+      if (e.key === "Escape") setShareMenuOpen(false);
+    };
+    document.addEventListener("mousedown", handleOutside);
+    document.addEventListener("keydown", handleEsc);
+    return () => {
+      document.removeEventListener("mousedown", handleOutside);
+      document.removeEventListener("keydown", handleEsc);
+    };
+  }, [shareMenuOpen]);
 
   useEffect(() => {
     if (!galleryOpen || attachments.length === 0) return;
@@ -92,28 +127,35 @@ const IncidentDetailContent = ({ incident, onOpenGallery }) => {
       incident.help_the_victim
   );
 
-  const permalink = incident.id
-    ? `${window.location.origin}/incidents/${encodeURIComponent(incident.id)}`
-    : null;
+  const permalink = getIncidentPermalink(incident.id);
+  const sharePreviewUrl = getIncidentSharePreviewUrl(incident.id) || permalink;
+  const shareHeadline = title || (isUserReport ? "User Reported Incident" : "Anti-Asian Hate Crime Tracker");
 
   const handleCopyLink = async () => {
     if (!permalink) return;
     try {
-      if (navigator.clipboard && navigator.clipboard.writeText) {
-        await navigator.clipboard.writeText(permalink);
-      } else {
-        const input = document.createElement("input");
-        input.value = permalink;
-        document.body.appendChild(input);
-        input.select();
-        document.execCommand("copy");
-        document.body.removeChild(input);
-      }
+      await copyTextToClipboard(permalink);
       setCopied(true);
       setTimeout(() => setCopied(false), 2000);
     } catch (e) {
       console.error("Failed to copy link:", e);
     }
+  };
+
+  const handleShareClick = async () => {
+    if (!permalink) return;
+    if (typeof navigator !== "undefined" && typeof navigator.share === "function") {
+      try {
+        await navigator.share({
+          title: shareHeadline,
+          url: permalink,
+        });
+        return;
+      } catch (e) {
+        if (e && e.name === "AbortError") return;
+      }
+    }
+    setShareMenuOpen((open) => !open);
   };
 
   const handleAttachmentClick = (idx) => {
@@ -134,15 +176,66 @@ const IncidentDetailContent = ({ incident, onOpenGallery }) => {
         </span>
 
         {permalink && (
-          <button
-            type="button"
-            className="incident-detail-copy-btn"
-            onClick={handleCopyLink}
-            aria-label="Copy link to incident"
-          >
-            {copied ? <FaCheck aria-hidden="true" /> : <FaLink aria-hidden="true" />}
-            {copied ? "Copied!" : "Copy link"}
-          </button>
+          <div className="incident-detail-actions" ref={shareMenuRef}>
+            <button
+              type="button"
+              className="incident-detail-copy-btn"
+              onClick={handleCopyLink}
+              aria-label="Copy link to incident"
+            >
+              {copied ? <FaCheck aria-hidden="true" /> : <FaLink aria-hidden="true" />}
+              {copied ? "Copied!" : "Copy link"}
+            </button>
+
+            <div className="incident-share-wrapper">
+              <button
+                type="button"
+                className="incident-detail-share-btn"
+                onClick={handleShareClick}
+                aria-label="Share incident"
+                aria-expanded={shareMenuOpen}
+                aria-haspopup="menu"
+              >
+                <FaShareAlt aria-hidden="true" />
+                Share
+              </button>
+
+              {shareMenuOpen && (
+                <div className="incident-share-menu" role="menu" aria-label="Share options">
+                  <a
+                    role="menuitem"
+                    className="incident-share-menu-item"
+                    href={`https://twitter.com/intent/tweet?text=${encodeURIComponent(shareHeadline)}&url=${encodeURIComponent(sharePreviewUrl)}`}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    onClick={() => setShareMenuOpen(false)}
+                  >
+                    <FaTwitter aria-hidden="true" /> Share on X
+                  </a>
+                  <a
+                    role="menuitem"
+                    className="incident-share-menu-item"
+                    href={`https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(sharePreviewUrl)}`}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    onClick={() => setShareMenuOpen(false)}
+                  >
+                    <FaFacebookF aria-hidden="true" /> Share on Facebook
+                  </a>
+                  <a
+                    role="menuitem"
+                    className="incident-share-menu-item"
+                    href={`https://www.linkedin.com/sharing/share-offsite/?url=${encodeURIComponent(sharePreviewUrl)}`}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    onClick={() => setShareMenuOpen(false)}
+                  >
+                    <FaLinkedinIn aria-hidden="true" /> Share on LinkedIn
+                  </a>
+                </div>
+              )}
+            </div>
+          </div>
         )}
       </div>
 

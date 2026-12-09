@@ -1,0 +1,11 @@
+{
+  "applinks": {
+    "apps": [],
+    "details": [
+      {
+        "appID": "XQ76HD977U.org.onething.hatecrimetracker",
+        "paths": ["/incidents/*"]
+      }
+    ]
+  }
+}
