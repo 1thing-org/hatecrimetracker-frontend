@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Build the site and publish it to the GCS bucket behind
-# https://hatecrimetracker.1thing.org without a broken-page window.
+# https://tracker.1thing.org (and hatecrimetracker.1thing.org) without a broken-page window.
 #
 # Why this order:
 # - Files under build/static/ have a content hash in their name, so a new

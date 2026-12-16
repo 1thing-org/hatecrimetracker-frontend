@@ -1,2 +1,2 @@
 User-agent: *
-Sitemap: https://hatecrimetracker.1thing.org/home/sitemap.xml
+Sitemap: https://tracker.1thing.org/home/sitemap.xml

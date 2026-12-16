@@ -4,9 +4,9 @@ import { useEffect } from 'react'
 // ReactDOM.render API and throws `Failed to execute 'removeChild' on 'Node'`
 // during commit when it has children to render.
 
-const SITE_DESC = "Even though the anti-Asian hate is not under the spotlight in today’s news, the violence and hate is still happening on a daily basis. hatecrimetracker.1thing.org collects and visualizes all anti-Asian hate incidents reported by the media.";
+const SITE_DESC = "Even though the anti-Asian hate is not under the spotlight in today’s news, the violence and hate is still happening on a daily basis. tracker.1thing.org collects and visualizes all anti-Asian hate incidents reported by the media.";
 const SITE_TITLE = "Anti-Asian Hate Crime Tracker";
-const SITE_URL = "https://hatecrimetracker.1thing.org";
+const SITE_URL = "https://tracker.1thing.org";
 
 const META_TAGS = [
     { attrs: { charset: 'UTF-8' } },
