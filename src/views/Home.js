@@ -564,7 +564,7 @@ const Home = () => {
                 <Row>
                   <Col sm={{ size: "auto", offset: 1 }}>
                     {t("copyright")} &copy; {new Date().getFullYear()}{" "}
-                    <a href="https://hatecrimetracker.1thing.org">
+                    <a href="https://tracker.1thing.org">
                       {" "}
                       {t("website.name")}{" "}
                     </a>

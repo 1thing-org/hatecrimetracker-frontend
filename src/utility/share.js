@@ -1,6 +1,6 @@
 import config from "../configs/appConfig";
 
-export const SITE_ORIGIN = "https://hatecrimetracker.1thing.org";
+export const SITE_ORIGIN = "https://tracker.1thing.org";
 
 export function getIncidentPermalink(id) {
   if (!id) return null;
