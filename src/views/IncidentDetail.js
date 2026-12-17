@@ -95,7 +95,7 @@ const IncidentDetail = () => {
           setNotFound(true);
         } else {
           console.error("Failed to load incident detail:", err);
-          setError("Unable to load incident details. Please try again.");
+          setError(true);
         }
         setLoading(false);
       });
@@ -107,12 +107,12 @@ const IncidentDetail = () => {
     const previousTitle = document.title;
     const headline = getIncidentTitle(incident);
     if (headline) {
-      document.title = `${headline} - Anti-Asian Hate Crime Tracker`;
+      document.title = `${headline} - ${t("website.name")}`;
     }
     return () => {
       document.title = previousTitle;
     };
-  }, [incident]);
+  }, [incident, t]);
 
   const stateName = incident?.incident_location
     ? stateFullName(incident.incident_location)
@@ -144,14 +144,14 @@ const IncidentDetail = () => {
       <main className="incident-detail-main">
         <div className="incident-detail-nav">
           <Link to="/home" className="incident-detail-back">
-            &larr; Back to Tracker
+            &larr; {t("incident_detail.back_to_tracker")}
           </Link>
           {incident?.incident_location && stateName && (
             <Link
               to={`/home?state=${encodeURIComponent(incident.incident_location)}`}
               className="incident-detail-state-link"
             >
-              View more incidents in {stateName}
+              {t("incident_detail.view_more_in_state", { state: stateName })}
             </Link>
           )}
         </div>
@@ -162,18 +162,18 @@ const IncidentDetail = () => {
           </div>
         ) : notFound ? (
           <div className="incident-detail-status">
-            <h3>Incident Not Found</h3>
-            <p>This incident may have been removed or is not publicly available.</p>
+            <h3>{t("incident_detail.not_found_title")}</h3>
+            <p>{t("incident_detail.not_found_body")}</p>
             <Link to="/home" className="incident-detail-back">
-              Explore all incidents
+              {t("incident_detail.explore_all")}
             </Link>
           </div>
         ) : error ? (
           <div className="incident-detail-status">
-            <h3>Something went wrong</h3>
-            <p>{error}</p>
+            <h3>{t("incident_detail.error_title")}</h3>
+            <p>{t("incident_detail.error_load")}</p>
             <Link to="/home" className="incident-detail-back">
-              Back to Tracker
+              {t("incident_detail.back_to_tracker")}
             </Link>
           </div>
         ) : (

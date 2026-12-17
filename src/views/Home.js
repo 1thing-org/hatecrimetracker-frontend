@@ -388,7 +388,7 @@ const Home = () => {
               className="floating-button-top"
               onClick={() => setIsShare(true)}
             >
-              <p className="floating-text">Follow Us</p>
+              <p className="floating-text">{t("follow_us")}</p>
             </div>
           </div>
           {/* <div className='wrapper-floatting-button'>

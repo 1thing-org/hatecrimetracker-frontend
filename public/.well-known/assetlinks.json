@@ -1,11 +1,14 @@
 [
   {
-    "relation": ["delegate_permission/common.handle_all_urls"],
+    "relation": [
+      "delegate_permission/common.handle_all_urls",
+      "delegate_permission/common.get_login_creds"
+    ],
     "target": {
       "namespace": "android_app",
       "package_name": "org.onething.hatecrimetracker",
       "sha256_cert_fingerprints": [
-        "REPLACE_WITH_ANDROID_SHA256_FINGERPRINT"
+        "1B:89:BD:6B:B9:AC:AD:AD:22:66:3A:3D:8F:87:5C:E9:10:08:71:27:E7:1A:91:5A:A8:E4:F1:8C:AB:53:24:D8"
       ]
     }
   }

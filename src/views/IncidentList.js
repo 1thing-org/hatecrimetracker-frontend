@@ -238,12 +238,12 @@ const IncidentList = (props) => {
                                                         handleCardShare(d);
                                                     }}
                                                     aria-label={`Share incident ${d.id}`}
-                                                    title="Share link"
+                                                    title={t('share_link')}
                                                 >
                                                     {copiedId === d.id
                                                         ? <FaCheck aria-hidden="true" />
                                                         : <FaShareAlt aria-hidden="true" />}
-                                                    <span>{copiedId === d.id ? 'Copied!' : 'Share'}</span>
+                                                    <span>{copiedId === d.id ? t('copied') : t('share')}</span>
                                                 </button>
                                             )}
                                         </div>
