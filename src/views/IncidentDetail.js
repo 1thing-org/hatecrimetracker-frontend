@@ -95,13 +95,13 @@ const IncidentDetail = () => {
           setNotFound(true);
         } else {
           console.error("Failed to load incident detail:", err);
-          setError(t("incident_detail.error_load"));
+          setError(true);
         }
         setLoading(false);
       });
 
     return () => controller.abort();
-  }, [id, selectedLangCode, t]);
+  }, [id, selectedLangCode]);
 
   useEffect(() => {
     const previousTitle = document.title;
@@ -171,7 +171,7 @@ const IncidentDetail = () => {
         ) : error ? (
           <div className="incident-detail-status">
             <h3>{t("incident_detail.error_title")}</h3>
-            <p>{error}</p>
+            <p>{t("incident_detail.error_load")}</p>
             <Link to="/home" className="incident-detail-back">
               {t("incident_detail.back_to_tracker")}
             </Link>
