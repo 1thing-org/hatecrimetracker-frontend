@@ -55,7 +55,7 @@ describe("Per-incident share links and controls", () => {
       expect(navigator.clipboard.writeText).toHaveBeenCalledWith(
         `${window.location.origin}/incidents/sr-202`
       );
-      expect(userShareBtn).toHaveTextContent("Copied!");
+      expect(userShareBtn).toHaveTextContent("copied");
     });
   });
 
@@ -77,9 +77,9 @@ describe("Per-incident share links and controls", () => {
 
     fireEvent.click(screen.getByRole("button", { name: "Share incident" }));
 
-    const xLink = screen.getByRole("menuitem", { name: /Share on X/i });
-    const fbLink = screen.getByRole("menuitem", { name: /Share on Facebook/i });
-    const liLink = screen.getByRole("menuitem", { name: /Share on LinkedIn/i });
+    const xLink = screen.getByRole("menuitem", { name: /share_on_x/i });
+    const fbLink = screen.getByRole("menuitem", { name: /share_on_facebook/i });
+    const liLink = screen.getByRole("menuitem", { name: /share_on_linkedin/i });
 
     expect(xLink.getAttribute("href")).toContain(encodeURIComponent("/share/news-77"));
     expect(fbLink.getAttribute("href")).toContain(encodeURIComponent("/share/news-77"));

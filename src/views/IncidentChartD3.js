@@ -29,7 +29,7 @@ const IncidentChartD3 = ({
   setViewMode
 }) => {
   const chartRef = useRef();
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
 
   // Update chart legends for both desktop and mobile
   const updateChartLegend = () => {
@@ -251,9 +251,19 @@ const IncidentChartD3 = ({
       .attr("width", x.bandwidth())
       .attr("shape-rendering", "geometricPrecision")
       .on("mouseover", function (event, d) {
-        const dateStr = viewMode === VIEW_MODE_MONTHLY
-          ? dayjs(d.data.key).format("MMM YYYY")
-          : dayjs(d.data.key).format("YYYY-MM-DD");
+        let dateStr;
+        if (viewMode === VIEW_MODE_MONTHLY) {
+          try {
+            dateStr = new Intl.DateTimeFormat(i18n.language || "en", {
+              year: "numeric",
+              month: "short",
+            }).format(dayjs(d.data.key).toDate());
+          } catch {
+            dateStr = dayjs(d.data.key).format("MMM YYYY");
+          }
+        } else {
+          dateStr = dayjs(d.data.key).format("YYYY-MM-DD");
+        }
 
         let html = `<strong>${dateStr}</strong><br/>`;
         if (showSelfReport) {
@@ -279,12 +289,12 @@ const IncidentChartD3 = ({
         tooltip.style("display", "none");
       });
 
-  }, [chartData, viewMode, showSelfReport]);
+  }, [chartData, viewMode, showSelfReport, i18n.language, t]);
 
-  // Update legend when viewMode or showSelfReport changes
+  // Update legend when viewMode, showSelfReport, or language changes
   useEffect(() => {
     updateChartLegend();
-  }, [viewMode, showSelfReport]);
+  }, [viewMode, showSelfReport, i18n.language, t]);
 
   return (
     <Card>

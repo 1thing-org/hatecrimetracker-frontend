@@ -60,7 +60,7 @@ describe("IncidentDetail page and shared IncidentDetailContent", () => {
     expect(await screen.findByText("Subway Assault Reported")).toBeInTheDocument();
     expect(screen.getByText("Full details of the incident.")).toBeInTheDocument();
     expect(screen.getByText(/New York \| 11\/15\/2026/)).toBeInTheDocument();
-    expect(screen.getByRole("link", { name: /View more incidents in New York/ })).toHaveAttribute(
+    expect(screen.getByRole("link", { name: /incident_detail\.view_more_in_state/ })).toHaveAttribute(
       "href",
       "/home?state=NY"
     );
@@ -86,7 +86,7 @@ describe("IncidentDetail page and shared IncidentDetailContent", () => {
     });
     renderDetailRoute("/incidents/missing-id");
 
-    expect(await screen.findByText("Incident Not Found")).toBeInTheDocument();
+    expect(await screen.findByText("incident_detail.not_found_title")).toBeInTheDocument();
   });
 
   test("Copy link button copies the /incidents/:id permalink", async () => {
@@ -102,6 +102,6 @@ describe("IncidentDetail page and shared IncidentDetailContent", () => {
         `${window.location.origin}/incidents/news-123`
       );
     });
-    expect(await screen.findByText("Copied!")).toBeInTheDocument();
+    expect(await screen.findByText("copied")).toBeInTheDocument();
   });
 });

@@ -129,7 +129,11 @@ const IncidentDetailContent = ({ incident, onOpenGallery }) => {
 
   const permalink = getIncidentPermalink(incident.id);
   const sharePreviewUrl = getIncidentSharePreviewUrl(incident.id) || permalink;
-  const shareHeadline = title || (isUserReport ? "User Reported Incident" : "Anti-Asian Hate Crime Tracker");
+  const shareHeadline =
+    title ||
+    (isUserReport
+      ? t("incident_detail.user_reported_incident")
+      : t("website.name"));
 
   const handleCopyLink = async () => {
     if (!permalink) return;
@@ -184,7 +188,7 @@ const IncidentDetailContent = ({ incident, onOpenGallery }) => {
               aria-label="Copy link to incident"
             >
               {copied ? <FaCheck aria-hidden="true" /> : <FaLink aria-hidden="true" />}
-              {copied ? "Copied!" : "Copy link"}
+              {copied ? t("copied") : t("copy_link")}
             </button>
 
             <div className="incident-share-wrapper">
@@ -197,7 +201,7 @@ const IncidentDetailContent = ({ incident, onOpenGallery }) => {
                 aria-haspopup="menu"
               >
                 <FaShareAlt aria-hidden="true" />
-                Share
+                {t("share")}
               </button>
 
               {shareMenuOpen && (
@@ -210,7 +214,7 @@ const IncidentDetailContent = ({ incident, onOpenGallery }) => {
                     rel="noopener noreferrer"
                     onClick={() => setShareMenuOpen(false)}
                   >
-                    <FaTwitter aria-hidden="true" /> Share on X
+                    <FaTwitter aria-hidden="true" /> {t("share_on_x")}
                   </a>
                   <a
                     role="menuitem"
@@ -220,7 +224,7 @@ const IncidentDetailContent = ({ incident, onOpenGallery }) => {
                     rel="noopener noreferrer"
                     onClick={() => setShareMenuOpen(false)}
                   >
-                    <FaFacebookF aria-hidden="true" /> Share on Facebook
+                    <FaFacebookF aria-hidden="true" /> {t("share_on_facebook")}
                   </a>
                   <a
                     role="menuitem"
@@ -230,7 +234,7 @@ const IncidentDetailContent = ({ incident, onOpenGallery }) => {
                     rel="noopener noreferrer"
                     onClick={() => setShareMenuOpen(false)}
                   >
-                    <FaLinkedinIn aria-hidden="true" /> Share on LinkedIn
+                    <FaLinkedinIn aria-hidden="true" /> {t("share_on_linkedin")}
                   </a>
                 </div>
               )}
