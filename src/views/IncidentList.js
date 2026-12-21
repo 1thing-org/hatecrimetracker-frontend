@@ -159,11 +159,32 @@ const IncidentList = (props) => {
             </div>
         );
     };
-    let visibleCount = 0;
+    const hasDonationLink = (incident) =>
+        Boolean(incident?.donation_link && String(incident.donation_link).trim());
 
-    const [searchTerm, setSearchTerm] = useState("")
+    const [searchTerm, setSearchTerm] = useState("");
+    const [donationOnly, setDonationOnly] = useState(false);
 
+    const normalizedSearch = (searchTerm || "").trim().toLowerCase();
+    const donationCount = (props.data || []).reduce(
+        (count, item) => (hasDonationLink(item) ? count + 1 : count),
+        0
+    );
 
+    const filteredData = (props.data || []).filter((d) => {
+        if (donationOnly && !hasDonationLink(d)) {
+            return false;
+        }
+        if (normalizedSearch === "") {
+            return true;
+        }
+        const title = (getTitle(d) || "").toLowerCase();
+        const abstract = (getAbstract(d) || "").toLowerCase();
+        return title.includes(normalizedSearch) || abstract.includes(normalizedSearch);
+    });
+
+    const displayedData =
+        normalizedSearch === "" ? filteredData.slice(0, visibleLimit) : filteredData;
 
     return (
         <div>
@@ -172,29 +193,32 @@ const IncidentList = (props) => {
                 type="text"
                 placeholder={t('search_for_news')}
                 onChange={(value) => {
-                    setSearchTerm(value)
-                    setVisibleLimit(INCR_COUNT)
+                    setSearchTerm(value);
+                    setVisibleLimit(INCR_COUNT);
                 }} />
 
+            <div className="incident-list-filters">
+                <button
+                    type="button"
+                    className={`incident-donation-filter-btn${donationOnly ? ' is-active' : ''}`}
+                    aria-pressed={donationOnly}
+                    onClick={() => {
+                        setDonationOnly((prev) => !prev);
+                        setVisibleLimit(INCR_COUNT);
+                    }}
+                >
+                    <img className="incident-donation-filter-icon" src={donationIcon} alt="" aria-hidden="true" />
+                    <span>{t('donation_link_only')}</span>
+                    <span className="incident-donation-filter-count">({donationCount})</span>
+                </button>
+            </div>
+
             <div className='incident-list'>
+                {displayedData.length === 0 && donationOnly ? (
+                    <p className="incident-list-empty">{t('no_incidents_with_donation_link')}</p>
+                ) : null}
                 {
-                    props.data.map((d, idx) => {
-                        const normalizedSearch = (searchTerm || "").toLowerCase();
-
-                        // title might be empty
-                        const title = (getTitle(d) || "").toLowerCase();
-                        const abstract = (getAbstract(d) || "").toLowerCase();
-
-                        const matchesSearch =
-                            normalizedSearch === "" ||
-                            title.includes(normalizedSearch) ||
-                            abstract.includes(normalizedSearch);
-
-                        if (!matchesSearch) return null;
-
-                        if (normalizedSearch === "" && visibleCount >= visibleLimit) return null;
-                        visibleCount++;
-
+                    displayedData.map((d, idx) => {
                         const isUserReport = isUserReportIncident(d);
 
                         return (
@@ -408,7 +432,7 @@ const IncidentList = (props) => {
                     </div>
                 </div>)
                 : null}
-            {visibleLimit < props.data.length && searchTerm === "" ?
+            {visibleLimit < filteredData.length && normalizedSearch === "" ?
                 (<div align='center'><Button className='btn-loadmore' size="sm" onClick={() => setVisibleLimit(visibleLimit + INCR_COUNT)}>{t('load_more')}.</Button></div>)
                 : null}
         </div>
