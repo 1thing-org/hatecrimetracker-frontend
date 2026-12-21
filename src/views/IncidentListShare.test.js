@@ -122,4 +122,82 @@ describe("Per-incident share links and controls", () => {
     expect(screen.getByText(/Call local community center/)).toBeInTheDocument();
     expect(screen.queryByText(/^NA$/)).not.toBeInTheDocument();
   });
+
+  test("filters incident list to incidents with a donation link when toggle is enabled", () => {
+    const items = [
+      {
+        id: "with-donation",
+        type: "news",
+        title: "Victim Fundraiser Story",
+        abstract: "Has a fundraiser",
+        incident_location: "CA",
+        incident_time: "2026-12-04T00:00:00Z",
+        donation_link: "https://example.com/donate/1",
+      },
+      {
+        id: "without-donation",
+        type: "news",
+        title: "General News Story",
+        abstract: "No fundraiser",
+        incident_location: "NY",
+        incident_time: "2026-12-03T00:00:00Z",
+      },
+      {
+        id: "blank-donation",
+        type: "news",
+        title: "Whitespace Donation Story",
+        abstract: "Blank donation link",
+        incident_location: "TX",
+        incident_time: "2026-12-02T00:00:00Z",
+        donation_link: "   ",
+      },
+    ];
+
+    render(
+      <MemoryRouter>
+        <IncidentList data={items} showSelfReport={true} />
+      </MemoryRouter>
+    );
+
+    const toggle = screen.getByRole("button", { name: /donation_link_only/i });
+    expect(toggle).toHaveAttribute("aria-pressed", "false");
+    expect(toggle).toHaveTextContent("(1)");
+
+    expect(screen.getByText("Victim Fundraiser Story")).toBeInTheDocument();
+    expect(screen.getByText("General News Story")).toBeInTheDocument();
+    expect(screen.getByText("Whitespace Donation Story")).toBeInTheDocument();
+
+    fireEvent.click(toggle);
+    expect(toggle).toHaveAttribute("aria-pressed", "true");
+    expect(screen.getByText("Victim Fundraiser Story")).toBeInTheDocument();
+    expect(screen.queryByText("General News Story")).not.toBeInTheDocument();
+    expect(screen.queryByText("Whitespace Donation Story")).not.toBeInTheDocument();
+
+    fireEvent.click(toggle);
+    expect(toggle).toHaveAttribute("aria-pressed", "false");
+    expect(screen.getByText("General News Story")).toBeInTheDocument();
+  });
+
+  test("shows empty state when donation-link-only filter matches zero incidents", () => {
+    const items = [
+      {
+        id: "no-donation",
+        type: "news",
+        title: "No Donation Story",
+        abstract: "Summary",
+        incident_location: "WA",
+        incident_time: "2026-12-03T00:00:00Z",
+      },
+    ];
+
+    render(
+      <MemoryRouter>
+        <IncidentList data={items} showSelfReport={false} />
+      </MemoryRouter>
+    );
+
+    fireEvent.click(screen.getByRole("button", { name: /donation_link_only/i }));
+    expect(screen.queryByText("No Donation Story")).not.toBeInTheDocument();
+    expect(screen.getByText("no_incidents_with_donation_link")).toBeInTheDocument();
+  });
 });

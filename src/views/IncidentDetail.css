@@ -411,3 +411,57 @@
 .incident-card-help-text b {
   color: #fef753;
 }
+
+.incident-list-filters {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin: 8px 0 10px;
+}
+
+.incident-donation-filter-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 12px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  background: rgba(255, 255, 255, 0.08);
+  color: rgba(255, 255, 255, 0.92);
+  font-size: 0.85rem;
+  font-weight: 500;
+  line-height: 1.3;
+  cursor: pointer;
+  transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+}
+
+.incident-donation-filter-btn:hover {
+  background: rgba(255, 255, 255, 0.16);
+  border-color: rgba(254, 247, 83, 0.7);
+}
+
+.incident-donation-filter-btn.is-active {
+  background: #fef753;
+  border-color: #fef753;
+  color: #1c1c1e;
+  font-weight: 600;
+}
+
+.incident-donation-filter-icon {
+  width: 15px;
+  height: 15px;
+  flex-shrink: 0;
+}
+
+.incident-donation-filter-count {
+  opacity: 0.85;
+  font-variant-numeric: tabular-nums;
+}
+
+.incident-list-empty {
+  margin: 16px 0;
+  text-align: center;
+  color: rgba(255, 255, 255, 0.7);
+  font-size: 0.9rem;
+}
